@@ -7,7 +7,7 @@ const WHATSAPP = `https://wa.me/5544991528386?text=${encodeURIComponent(
   "Quero o CRM de WhatsApp com IA no meu negócio"
 )}`;
 
-const plano = servico("marketing-os-pro");
+const plano = servico("crm-whatsapp");
 
 const jsonLd = {
   "@context": "https://schema.org",
