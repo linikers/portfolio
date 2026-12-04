@@ -139,6 +139,74 @@ export default function MyApp({ Component, pageProps }: AppProps) {
   // qualquer página, inclusive /bside. Grava em /api/track → coleção `eventos`.
   useEffect(() => instalarTrackingWhatsapp(), []);
 
+  // Revelações leves nas LPs Bside públicas. A ativação é progressiva: sem JS,
+  // sem IntersectionObserver, em aba oculta ou com movimento reduzido, tudo fica visível.
+  useEffect(() => {
+    const privada =
+      router.pathname === "/bside/hot" ||
+      router.pathname.startsWith("/bside/hot/") ||
+      router.pathname === "/bside/previa" ||
+      router.pathname.startsWith("/bside/previa/");
+    const html = document.documentElement;
+    html.removeAttribute("data-bside-motion");
+
+    if (
+      !ehBside ||
+      privada ||
+      document.visibilityState !== "visible" ||
+      !("IntersectionObserver" in window)
+    ) {
+      return;
+    }
+
+    const movimento = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (movimento.matches) return;
+
+    const alvos = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-bside-reveal]")
+    );
+    if (alvos.length === 0) return;
+
+    html.dataset.bsideMotion = "ready";
+    const observer = new IntersectionObserver(
+      (entradas, atual) => {
+        entradas.forEach((entrada) => {
+          if (!entrada.isIntersecting) return;
+          (entrada.target as HTMLElement).dataset.bsideVisible = "true";
+          atual.unobserve(entrada.target);
+        });
+      },
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.08 }
+    );
+    alvos.forEach((alvo) => observer.observe(alvo));
+
+    const revelarTudo = () => {
+      alvos.forEach((alvo) => {
+        alvo.dataset.bsideVisible = "true";
+      });
+      html.removeAttribute("data-bside-motion");
+      observer.disconnect();
+    };
+    const timeout = window.setTimeout(revelarTudo, 5000);
+    const aoOcultar = () => {
+      if (document.visibilityState !== "visible") revelarTudo();
+    };
+    const aoReduzirMovimento = (event: MediaQueryListEvent) => {
+      if (event.matches) revelarTudo();
+    };
+
+    document.addEventListener("visibilitychange", aoOcultar);
+    movimento.addEventListener("change", aoReduzirMovimento);
+
+    return () => {
+      window.clearTimeout(timeout);
+      document.removeEventListener("visibilitychange", aoOcultar);
+      movimento.removeEventListener("change", aoReduzirMovimento);
+      observer.disconnect();
+      html.removeAttribute("data-bside-motion");
+    };
+  }, [ehBside, router.pathname]);
+
   useEffect(() => {
     registrarPageview();
     const aoMudar = (url: string) => registrarPageview(url.split("?")[0]);

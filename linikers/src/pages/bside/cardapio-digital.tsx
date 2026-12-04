@@ -83,7 +83,7 @@ export default function CardapioDigitalPage() {
           </Link>
         </header>
 
-        <section className={s.hero}>
+        <section className={s.hero} data-bside-reveal>
           <p className={s.kicker}>Cardápio digital</p>
           <h1 className={s.h1}>O pedido chega montado no seu WhatsApp.</h1>
           <p className={s.lead}>
@@ -96,7 +96,7 @@ export default function CardapioDigitalPage() {
           </a>
         </section>
 
-        <section className={s.secao}>
+        <section className={s.secao} data-bside-reveal>
           <h2 className={s.h2}>Por que o pedido se perde hoje</h2>
           <p className={s.texto}>
             Quase todo negócio que vende por WhatsApp recebe o mesmo tipo de mensagem: &quot;tem
@@ -113,7 +113,7 @@ export default function CardapioDigitalPage() {
           </p>
         </section>
 
-        <section className={s.secao}>
+        <section className={s.secao} data-bside-reveal>
           <h2 className={s.h2}>Como funciona</h2>
           <ol className={s.passos}>
             <li className={s.passo}>
@@ -141,7 +141,7 @@ export default function CardapioDigitalPage() {
           </ol>
         </section>
 
-        <section className={s.secao}>
+        <section className={s.secao} data-bside-reveal>
           <h2 className={s.h2}>O que você recebe</h2>
           <ul className={s.lista}>
             <li>Cardápio organizado por categoria, com foto e descrição de cada item</li>
@@ -152,7 +152,7 @@ export default function CardapioDigitalPage() {
           </ul>
         </section>
 
-        <section className={s.secao}>
+        <section className={s.secao} data-bside-reveal>
           <h2 className={s.h2}>Para quem serve</h2>
           <p className={s.texto}>
             Restaurante, lanchonete, pizzaria, doceria, açaí, marmita, buffet e food truck. Se o
@@ -160,7 +160,7 @@ export default function CardapioDigitalPage() {
           </p>
         </section>
 
-        <section className={s.secao}>
+        <section className={s.secao} data-bside-reveal>
           <h2 className={s.h2}>Perguntas frequentes</h2>
           <div className={s.faq}>
             {PERGUNTAS.map((p) => (
@@ -172,7 +172,7 @@ export default function CardapioDigitalPage() {
           </div>
         </section>
 
-        <section className={s.fechamento}>
+        <section className={s.fechamento} data-bside-reveal>
           <h2 className={s.h2}>Quer ver como fica no seu negócio?</h2>
           <p className={s.texto}>
             Você recebe a prévia antes de pagar e não precisa passar senha nem código em nenhum

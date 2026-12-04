@@ -345,7 +345,7 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var revealItems = document.querySelectorAll(".reveal");
 
-  if (!reduce && "IntersectionObserver" in window) {
+  if (!reduce && document.visibilityState === "visible" && "IntersectionObserver" in window) {
     root.classList.add("js-reveal");
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {

@@ -103,7 +103,7 @@ export default function SalaoServicos({ dados }: { dados: DadosSalaoServicos }) 
 
       <main id="topo">
         <div className={s.wrap}>
-          <section className={s.hero}>
+          <section className={s.hero} data-bside-reveal>
             <div>
               <span className={s.olho}>{dados.olho}</span>
               <h1 className={s.titulo}>
@@ -163,7 +163,7 @@ export default function SalaoServicos({ dados }: { dados: DadosSalaoServicos }) 
         </div>
 
         <div className={s.wrap}>
-          <section className={s.secao} id="servicos">
+          <section className={s.secao} data-bside-reveal id="servicos">
             <div className={s.secaoTopo}>
               <h2 className={s.secaoTitulo}>Serviços por área</h2>
               <p className={s.secaoSub}>
@@ -200,7 +200,7 @@ export default function SalaoServicos({ dados }: { dados: DadosSalaoServicos }) 
         </div>
 
         <div className={s.wrap}>
-          <section className={s.secao} id="equipe">
+          <section className={s.secao} data-bside-reveal id="equipe">
             <div className={s.secaoTopo}>
               <h2 className={s.secaoTitulo}>Quem atende</h2>
               <p className={s.secaoSub}>
@@ -222,7 +222,7 @@ export default function SalaoServicos({ dados }: { dados: DadosSalaoServicos }) 
         </div>
 
         <div className={s.wrap}>
-          <section className={s.secao} id="local">
+          <section className={s.secao} data-bside-reveal id="local">
             <div className={s.secaoTopo}>
               <h2 className={s.secaoTitulo}>Onde fica e quando abre</h2>
             </div>
@@ -244,7 +244,7 @@ export default function SalaoServicos({ dados }: { dados: DadosSalaoServicos }) 
         </div>
 
         <div className={s.wrap}>
-          <section className={s.fecho}>
+          <section className={s.fecho} data-bside-reveal>
             <h2 className={s.fechoTitulo}>{dados.fecho.titulo}</h2>
             <p className={s.fechoTexto}>{dados.fecho.texto}</p>
             <a className={s.botao} href={wa(dados.mensagem)} target="_blank" rel="noopener noreferrer">

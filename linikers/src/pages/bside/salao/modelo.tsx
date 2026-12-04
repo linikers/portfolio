@@ -105,7 +105,7 @@ export default function ModeloSalao() {
       <main id="topo">
         {/* ── hero ─────────────────────────────────────── */}
         <div className={s.wrap}>
-          <section className={s.hero}>
+          <section className={s.hero} data-bside-reveal>
             <div>
               <span className={s.olho}>{CIDADE} · desde 2014</span>
               <h1 className={s.titulo}>
@@ -158,7 +158,7 @@ export default function ModeloSalao() {
 
         {/* ── serviços ─────────────────────────────────── */}
         <div className={s.wrap}>
-          <section className={s.secao} id="servicos">
+          <section className={s.secao} id="servicos" data-bside-reveal>
             <div className={s.secaoTopo}>
               <h2 className={s.secaoTitulo}>Serviços e preços</h2>
               <p className={s.secaoSub}>
@@ -183,7 +183,7 @@ export default function ModeloSalao() {
         {/* ── agenda ───────────────────────────────────── */}
         <div className={s.agenda} id="agenda">
           <div className={s.wrap}>
-            <section className={s.secao}>
+            <section className={s.secao} data-bside-reveal>
               <div className={s.secaoTopo}>
                 <h2 className={s.secaoTitulo}>Escolha seu horário</h2>
                 <p className={s.secaoSub}>
@@ -289,7 +289,7 @@ export default function ModeloSalao() {
 
         {/* ── equipe ───────────────────────────────────── */}
         <div className={s.wrap}>
-          <section className={s.secao} id="equipe">
+          <section className={s.secao} id="equipe" data-bside-reveal>
             <div className={s.secaoTopo}>
               <h2 className={s.secaoTitulo}>Quem atende</h2>
               <p className={s.secaoSub}>
@@ -311,7 +311,7 @@ export default function ModeloSalao() {
 
         {/* ── local ────────────────────────────────────── */}
         <div className={s.wrap}>
-          <section className={s.secao} id="local">
+          <section className={s.secao} id="local" data-bside-reveal>
             <div className={s.local}>
               <div>
                 <h2 className={s.secaoTitulo} style={{ marginBottom: 18 }}>Onde fica</h2>
@@ -339,7 +339,7 @@ export default function ModeloSalao() {
         </div>
 
         {/* ── fecho ────────────────────────────────────── */}
-        <div className={s.fecho}>
+        <div className={s.fecho} data-bside-reveal>
           <div className={s.wrap}>
             <h2 className={s.fechoTitulo}>A página do seu salão pode ser assim</h2>
             <p className={s.fechoTexto}>

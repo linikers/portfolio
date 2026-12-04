@@ -91,7 +91,7 @@ export default function NotaFiscalPage() {
           </Link>
         </header>
 
-        <section className={s.hero}>
+        <section className={s.hero} data-bside-reveal>
           <p className={s.kicker}>Conferência de nota fiscal</p>
           <h1 className={s.h1}>A nota chega conferida antes de virar problema.</h1>
           <p className={s.lead}>
@@ -104,7 +104,7 @@ export default function NotaFiscalPage() {
           </a>
         </section>
 
-        <section className={s.secao}>
+        <section className={s.secao} data-bside-reveal>
           <h2 className={s.h2}>Onde o XML se perde hoje</h2>
           <p className={s.texto}>
             Escritório com trinta clientes recebe nota por WhatsApp, por e-mail, por pasta
@@ -122,7 +122,7 @@ export default function NotaFiscalPage() {
           </p>
         </section>
 
-        <section className={s.secao}>
+        <section className={s.secao} data-bside-reveal>
           <h2 className={s.h2}>Como funciona</h2>
           <ol className={s.passos}>
             <li className={s.passo}>
@@ -150,7 +150,7 @@ export default function NotaFiscalPage() {
           </ol>
         </section>
 
-        <section className={s.secao}>
+        <section className={s.secao} data-bside-reveal>
           <h2 className={s.h2}>O que o escritório recebe</h2>
           <ul className={s.lista}>
             <li>Consulta por chave de acesso de NF-e, NFS-e, CT-e, MDF-e e NFC-e</li>
@@ -161,7 +161,7 @@ export default function NotaFiscalPage() {
           </ul>
         </section>
 
-        <section className={s.secao}>
+        <section className={s.secao} data-bside-reveal>
           <h2 className={s.h2}>Para quem serve</h2>
           <p className={s.texto}>
             Escritório de contabilidade com carteira de clientes, departamento fiscal de empresa
@@ -171,7 +171,7 @@ export default function NotaFiscalPage() {
           </p>
         </section>
 
-        <section className={s.secao}>
+        <section className={s.secao} data-bside-reveal>
           <h2 className={s.h2}>Perguntas frequentes</h2>
           <div className={s.faq}>
             {PERGUNTAS.map((p) => (
@@ -183,7 +183,7 @@ export default function NotaFiscalPage() {
           </div>
         </section>
 
-        <section className={s.fechamento}>
+        <section className={s.fechamento} data-bside-reveal>
           <h2 className={s.h2}>Quer ver com as suas notas?</h2>
           <p className={s.texto}>
             Manda uma chave de acesso no WhatsApp e a gente devolve a conferência dela. Serve como

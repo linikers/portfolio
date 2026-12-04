@@ -96,7 +96,7 @@ export default function AgendaDemoPage() {
           </div>
           <p className={s.demoAviso}>Demonstração. Dados de exemplo.</p>
 
-          <header className={s.demoCabecalho}>
+          <header className={s.demoCabecalho} data-bside-reveal>
             <h1 className={s.demoMarca}>Navalha &amp; Cia</h1>
             <p className={s.demoTaglinha}>Agende seu horário em 20 segundos</p>
             <p className={s.demoSublinha}>
@@ -104,7 +104,7 @@ export default function AgendaDemoPage() {
             </p>
           </header>
 
-          <section className={s.demoBloco}>
+          <section className={s.demoBloco} data-bside-reveal>
             <p className={s.demoRotulo}>1. Escolha o serviço</p>
             <div className={s.demoOpcoes}>
               {SERVICOS.map((item) => (
@@ -247,7 +247,7 @@ export default function AgendaDemoPage() {
             )}
           </section>
 
-          <footer className={s.demoRodape}>
+          <footer className={s.demoRodape} data-bside-reveal>
             <p>Exemplo feito pelo Bside Digital Studio. Quer uma agenda assim?</p>
             <div className={s.demoAcoes}>
               <a

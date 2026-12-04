@@ -238,6 +238,7 @@
     /* a foto de ambiente é um render frio; duotone quente resolve as duas coisas:
        unifica a paleta e tira a leitura de "imagem 3D de banco de imagens" */
     filter: grayscale(1) sepia(0.55) contrast(1.06) brightness(0.96);
+    transition: transform 500ms cubic-bezier(0.22, 0.61, 0.36, 1);
   }
 
   &::after {
@@ -247,6 +248,12 @@
     background: rgba(142, 74, 47, 0.18);
     mix-blend-mode: multiply;
     pointer-events: none;
+  }
+}
+
+@media (hover: hover) {
+  .foto:hover img {
+    transform: scale(1.025);
   }
 }
 

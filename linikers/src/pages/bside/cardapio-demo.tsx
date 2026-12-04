@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import Link from "next/link";
 import BsideSeo from "@/components/bside/Seo";
 import { GrainOverlay } from "@/components/bside/Ui";
@@ -134,7 +134,7 @@ export default function CardapioDemoPage() {
           </div>
           <p className={s.demoAviso}>Demonstração. Dados de exemplo.</p>
 
-          <header className={s.demoCabecalho}>
+          <header className={s.demoCabecalho} data-bside-reveal>
             <h1 className={s.demoMarca}>Pizzaria Meia Lua</h1>
             <p className={s.demoTaglinha}>Aberto agora · 18h às 23h30</p>
             <p className={s.demoSublinha}>
@@ -143,7 +143,7 @@ export default function CardapioDemoPage() {
             </p>
           </header>
 
-          <nav className={s.demoCategorias} aria-label="Categorias do cardápio">
+          <nav className={s.demoCategorias} aria-label="Categorias do cardápio" data-bside-reveal>
             {CATEGORIAS.map((cat) => (
               <a
                 key={cat.id}
@@ -156,13 +156,15 @@ export default function CardapioDemoPage() {
           </nav>
 
           {CATEGORIAS.map((cat) => (
-            <section className={s.demoGrupo} id={`cat-${cat.id}`} key={cat.id}>
+            <section className={s.demoGrupo} id={`cat-${cat.id}`} key={cat.id} data-bside-reveal>
               <h2 className={s.demoGrupoTitulo}>{cat.nome}</h2>
-              {ITENS.filter((item) => item.cat === cat.id).map((item) => {
+              {ITENS.filter((item) => item.cat === cat.id).map((item, index) => {
                 const quantidade = carrinho[item.id] || 0;
                 return (
                   <div
                     key={item.id}
+                    data-bside-reveal
+                    style={{ "--bside-reveal-delay": `${index * 45}ms` } as CSSProperties}
                     className={`${s.demoItem} ${
                       item.esgotado ? s.demoItemEsgotado : ""
                     }`}
@@ -206,7 +208,7 @@ export default function CardapioDemoPage() {
             exemplo.
           </p>
 
-          <footer className={s.demoRodape}>
+          <footer className={s.demoRodape} data-bside-reveal>
             <p>
               Exemplo feito pelo Bside Digital Studio. Quer um cardápio assim?
             </p>
