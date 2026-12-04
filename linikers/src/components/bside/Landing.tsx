@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import s from "@/styles/bside.module.scss";
 import { wa, WA_MSG } from "@/lib/bside";
@@ -206,75 +207,178 @@ function Header() {
 }
 
 function Hero() {
-  return (
-    <section className={s.hero} id="topo">
-      <PixelCorner />
-      <div className={s.scanlines} aria-hidden="true" />
-      <div className={`${s.container} ${s.heroInner} ${s.heroGrade}`}>
-        <div className={s.heroTexto}>
-          <p className={s.kicker}>Sites, cardápio e agenda · Maringá e região</p>
-          <h1 className={s.h1}>
-            Seu site no ar
-            <br />
-            em <span className={s.destaque}>7 dias</span>.
-            <br />
-            O pedido cai
-            <br />
-            no <span className={s.ciano}>WhatsApp</span>.
-          </h1>
-          <p className={s.heroSub}>
-            Cardápio, agendamento e automação no mesmo pacote. Você conta o que
-            o negócio precisa, eu monto, você aprova a prévia e publica.
-          </p>
-          <div className={s.heroAcoes}>
-            <div>
-              <a
-                className={`${s.btn} ${s.btnPrimary} ${s.btnGrande}`}
-                href={wa(WA_MSG.geral)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <WhatsAppIcon />
-                Falar no WhatsApp
-              </a>
-              <p className={s.btnMicro}>
-                <strong>Resposta no mesmo dia</strong>, de segunda a sexta. Sem
-                compromisso.
-              </p>
-              <p className={s.btnMicro}>
-                Quem te responde no WhatsApp é a Márcia, do nosso time.
-              </p>
-            </div>
-          </div>
-          <a className={s.heroLink} href="#modelos">
-            Ver modelos por segmento ↓
-          </a>
-        </div>
+  const stageRef = useRef<HTMLElement | null>(null);
+  const sceneRef = useRef<HTMLDivElement | null>(null);
+  const [sceneBeat, setSceneBeat] = useState(0);
+  const lastBeat = useRef(0);
 
-        {/* Prova visual: o que a promessa significa na prática. Sem isso a
-            dobra afirma resultado e não mostra nada. */}
-        <aside className={s.heroProva} aria-label="Exemplo de pedido chegando no WhatsApp">
-          <div className={s.chatTopo}>
-            <span className={s.chatAvatar} aria-hidden="true">
-              M
-            </span>
-            <span>
-              <span className={s.chatNome}>Padaria Pão Quente</span>
-              <span className={s.chatStatus}>online agora</span>
-            </span>
+  useEffect(() => {
+    const stage = stageRef.current;
+    const scene = sceneRef.current;
+    if (!stage || !scene) return;
+
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let active = true;
+
+    const updateScene = () => {
+      if (
+        frame ||
+        !active ||
+        motionPreference.matches ||
+        document.visibilityState !== "visible"
+      ) {
+        return;
+      }
+
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        if (!active) return;
+
+        const rect = stage.getBoundingClientRect();
+        const travel = Math.max(stage.offsetHeight - window.innerHeight, 1);
+        const progress = Math.min(1, Math.max(0, -rect.top / travel));
+        const compact = window.innerWidth < 640;
+        const amplitude = compact ? 3 : 6;
+        const swing = amplitude * Math.sin(progress * Math.PI * 2) * (1 - progress * 0.35);
+
+        scene.style.setProperty("--screen-x", `${(compact ? -8 : -18) * (1 - progress)}px`);
+        scene.style.setProperty("--screen-scale", `${(0.97 + progress * 0.03).toFixed(3)}`);
+        scene.style.setProperty("--swing", `${swing.toFixed(2)}deg`);
+        scene.style.setProperty("--sign-alpha", `${Math.max(0.2, 1 - progress * 0.8).toFixed(2)}`);
+
+        const nextBeat = progress < 0.34 ? 0 : progress < 0.68 ? 1 : 2;
+        if (nextBeat !== lastBeat.current) {
+          lastBeat.current = nextBeat;
+          setSceneBeat(nextBeat);
+        }
+      });
+    };
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        updateScene();
+      } else if (frame) {
+        window.cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    };
+    const onMotionChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        scene.style.setProperty("--screen-x", "0px");
+        scene.style.setProperty("--screen-scale", "1");
+        scene.style.setProperty("--swing", "0deg");
+        scene.style.setProperty("--sign-alpha", "1");
+        setSceneBeat(0);
+      } else {
+        updateScene();
+      }
+    };
+
+    window.addEventListener("scroll", updateScene, { passive: true });
+    window.addEventListener("resize", updateScene);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    motionPreference.addEventListener("change", onMotionChange);
+    updateScene();
+
+    return () => {
+      active = false;
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", updateScene);
+      window.removeEventListener("resize", updateScene);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      motionPreference.removeEventListener("change", onMotionChange);
+    };
+  }, []);
+
+  const sceneLabels = [
+    <>O cliente <strong>encontra</strong> o negócio.</>,
+    <>Entende o que você <strong>oferece</strong>.</>,
+    <>E chama você no <strong>WhatsApp</strong>.</>,
+  ];
+
+  return (
+    <section className={s.heroStage} id="topo" ref={stageRef}>
+      <div className={s.heroPin}>
+        <PixelCorner />
+        <div className={s.scanlines} aria-hidden="true" />
+        <div className={`${s.container} ${s.heroInner} ${s.heroGrade}`}>
+          <div className={s.heroTexto}>
+            <p className={s.kicker}>Sites, cardápio e agenda · Maringá e região</p>
+            <h1 className={s.h1}>
+              <span className={s.heroHeadlineLine}>Seu site no ar</span>
+              <span className={s.heroHeadlineLine}>
+                em <span className={s.destaque}>7 dias.</span>
+              </span>
+            </h1>
+            <p className={s.heroSub}>
+              Sites, cardápio digital, agenda e automação no WhatsApp. Você vê a prévia e aprova antes de pagar.
+            </p>
+            <div className={s.heroAcoes}>
+              <div>
+                <a
+                  className={`${s.btn} ${s.btnPrimary} ${s.btnGrande}`}
+                  href={wa(WA_MSG.geral)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <WhatsAppIcon />
+                  Falar no WhatsApp
+                </a>
+                <p className={s.btnMicro}>
+                  <strong>Resposta no mesmo dia</strong>, de segunda a sexta. Sem
+                  compromisso.
+                </p>
+                <p className={s.btnMicro}>
+                  Quem te responde no WhatsApp é a Márcia, do nosso time.
+                </p>
+              </div>
+            </div>
+            <a className={s.heroLink} href="#modelos">
+              Ver modelos por segmento ↓
+            </a>
           </div>
-          <p className={`${s.chatMsg} ${s.chatIn}`}>
-            Boa tarde! Queria encomendar 2 pães de mel e um bolo de cenoura
-          </p>
-          <p className={s.chatHora}>11:42</p>
-          <p className={`${s.chatMsg} ${s.chatOut}`}>
-            Boa tarde! Anotei: 2 pães de mel + bolo de cenoura. Retirada hoje às
-            17h, pode ser?
-          </p>
-          <p className={s.chatHora}>11:43</p>
-          <p className={`${s.chatMsg} ${s.chatIn}`}>Perfeito, obrigado!</p>
-          <p className={s.chatHora}>11:43</p>
-        </aside>
+
+          <div className={s.heroVisual}>
+            <div
+              className={s.heroScene}
+              ref={sceneRef}
+              aria-hidden="true"
+            >
+              <div className={s.siteScreen} data-ui>
+                <div className={s.screenFrame}>
+                  <div className={s.screenTop} aria-hidden="true">
+                    <i className={s.screenDot} />
+                    <i className={s.screenDot} />
+                    <i className={s.screenDot} />
+                  </div>
+                  <div className={s.screenView}>
+                    <div className={s.screenBrand}>
+                      <span>SEU NEGÓCIO</span>
+                      <span>MARINGÁ · PR</span>
+                    </div>
+                    <h2 className={s.screenTitle}>Um bom começo.</h2>
+                    <p className={s.screenCopy}>
+                      Serviços e horários.
+                    </p>
+                    <span className={s.screenCta}>Falar no WhatsApp</span>
+                  </div>
+                </div>
+              </div>
+              <div className={s.pendulum} aria-hidden="true">
+                <span className={s.pendulumLine} />
+                <span className={s.pendulumSign}>
+                  <small>PRÉVIA</small>
+                  <strong>ANTES</strong>
+                  <strong>DE PAGAR</strong>
+                </span>
+              </div>
+            </div>
+            <p className={s.sceneLabel} aria-hidden="true">
+              {sceneLabels[sceneBeat]}
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -282,7 +386,7 @@ function Hero() {
 
 function Confianca() {
   return (
-    <section className={s.confianca} id="confianca">
+    <section className={s.confianca} id="confianca" data-bside-reveal>
       <div className={s.container}>
         <p className={s.kicker}>Por que dá pra confiar</p>
         <div className={s.confiancaGrade}>
@@ -303,15 +407,17 @@ function Confianca() {
 
 function OQueFazemos() {
   return (
-    <section className={s.fazemos} id="o-que-fazemos">
+    <section className={s.fazemos} id="o-que-fazemos" data-bside-reveal>
       <div className={s.container}>
         <p className={s.kicker}>O que a gente faz</p>
         <h2 className={s.h2}>Do site à automação: tudo na mesma casa.</h2>
         <p className={s.sub}>Dez serviços, uma conversa só.</p>
         <div className={s.celulas}>
-          {CELULAS.map((celula) => (
+          {CELULAS.map((celula, index) => (
             <a
               key={celula.nome}
+              data-bside-reveal
+              style={{ "--bside-reveal-delay": `${(index % 4) * 55}ms` } as CSSProperties}
               className={`${s.celula} ${celula.larga ? s.celulaLarga : ""} ${
                 celula.cta ? s.celulaCta : ""
               }`}
@@ -338,17 +444,46 @@ function OQueFazemos() {
 }
 
 function Modelos() {
+  const galleryRef = useRef<HTMLDivElement | null>(null);
+
+  const scrollGallery = (direction: -1 | 1) => {
+    const gallery = galleryRef.current;
+    if (!gallery) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    gallery.scrollBy({
+      left: direction * Math.min(gallery.clientWidth * 0.78, 440),
+      behavior: reduced ? "auto" : "smooth",
+    });
+  };
+
   return (
-    <section className={s.modelos} id="modelos">
+    <section className={s.modelos} id="modelos" data-bside-reveal>
       <div className={s.container}>
         <p className={s.kicker}>Modelos</p>
         <h2 className={s.h2}>Toque no modelo. É assim que o seu vai funcionar.</h2>
         <p className={s.sub}>
-          As duas demos são feitas por nós, com dados de exemplo. Abre no seu
-          celular, sem baixar nada.
+          Demos feitas por nós, com dados e fotos de exemplo. Abra no celular, sem baixar nada.
         </p>
-        <div className={s.modelosGrade}>
-          <article className={s.modeloCard}>
+        <div className={s.galleryToolbar}>
+          <p>Arraste para explorar. São demonstrações, não projetos de clientes.</p>
+          <div className={s.galleryArrows} aria-label="Controles da galeria">
+            <button type="button" className={s.galleryArrow} aria-controls="modelos-galeria" aria-label="Voltar modelos" onClick={() => scrollGallery(-1)}>
+              ←
+            </button>
+            <button type="button" className={s.galleryArrow} aria-controls="modelos-galeria" aria-label="Avançar modelos" onClick={() => scrollGallery(1)}>
+              →
+            </button>
+          </div>
+        </div>
+        <div
+          className={s.modelosGrade}
+          id="modelos-galeria"
+          ref={galleryRef}
+          role="region"
+          aria-label="Galeria horizontal de modelos Bside"
+          tabIndex={0}
+        >
+          <article className={s.modeloCard} data-bside-reveal style={{ "--bside-reveal-delay": "0ms" } as CSSProperties}>
             <div className={s.phone} aria-hidden="true">
               <div className={s.phoneTopo}>
                 <span>Navalha &amp; Cia</span>
@@ -371,28 +506,19 @@ function Modelos() {
             </div>
             <h3 className={s.h3}>Agenda de barbearia</h3>
             <p className={s.modeloTexto}>
-              Marcação em 20 segundos, com lembrete no WhatsApp de quem ia
-              esquecer.
+              Marcação em 20 segundos, com lembrete no WhatsApp de quem ia esquecer.
             </p>
             <div className={s.modeloAcoes}>
-              <Link
-                className={`${s.btn} ${s.btnPrimary} ${s.btnSmall}`}
-                href="/bside/agenda-demo"
-              >
+              <Link className={`${s.btn} ${s.btnPrimary} ${s.btnSmall}`} href="/bside/agenda-demo">
                 Testar a agenda
               </Link>
-              <a
-                className={`${s.btn} ${s.btnContorno} ${s.btnSmall}`}
-                href={wa(WA_MSG.cardAgenda)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a className={`${s.btn} ${s.btnContorno} ${s.btnSmall}`} href={wa(WA_MSG.cardAgenda)} target="_blank" rel="noopener noreferrer">
                 Quero uma assim
               </a>
             </div>
           </article>
 
-          <article className={s.modeloCard}>
+          <article className={s.modeloCard} data-bside-reveal style={{ "--bside-reveal-delay": "70ms" } as CSSProperties}>
             <div className={s.phone} aria-hidden="true">
               <div className={s.phoneTopo}>
                 <span>Pizzaria Meia Lua</span>
@@ -414,28 +540,47 @@ function Modelos() {
             </div>
             <h3 className={s.h3}>Cardápio de restaurante</h3>
             <p className={s.modeloTexto}>
-              Menu completo em um toque, com o pedido chegando formatado no
-              WhatsApp.
+              Menu completo em um toque, com o pedido chegando formatado no WhatsApp.
             </p>
             <div className={s.modeloAcoes}>
-              <Link
-                className={`${s.btn} ${s.btnPrimary} ${s.btnSmall}`}
-                href="/bside/cardapio-demo"
-              >
+              <Link className={`${s.btn} ${s.btnPrimary} ${s.btnSmall}`} href="/bside/cardapio-demo">
                 Abrir o cardápio
               </Link>
-              <a
-                className={`${s.btn} ${s.btnContorno} ${s.btnSmall}`}
-                href={wa(WA_MSG.cardCardapio)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a className={`${s.btn} ${s.btnContorno} ${s.btnSmall}`} href={wa(WA_MSG.cardCardapio)} target="_blank" rel="noopener noreferrer">
                 Quero um assim
               </a>
             </div>
           </article>
 
-          <article className={s.modeloCard}>
+          <article className={s.modeloCard} data-bside-reveal style={{ "--bside-reveal-delay": "140ms" } as CSSProperties}>
+            <div className={s.modeloImagem}>
+              <img
+                src="/bside/pousada/modelo/assets/galeria-03.jpg"
+                alt="Foto de exemplo do ofurô no modelo de pousada Refúgio Terra Alta"
+                width="1024"
+                height="576"
+                loading="lazy"
+              />
+              <span className={s.modeloRipple} aria-hidden="true" />
+            </div>
+            <h3 className={s.h3}>Site para pousada</h3>
+            <p className={s.modeloTexto}>
+              Acomodações, galeria, mapa e consulta de disponibilidade em uma página.
+            </p>
+            <p className={s.modeloNota}>Foto e pousada de exemplo.</p>
+            <div className={s.modeloAcoes}>
+              <a
+                className={`${s.btn} ${s.btnPrimary} ${s.btnSmall}`}
+                href={wa("Oi, Márcia! Quero um site assim para a minha pousada.")}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Quero um site assim
+              </a>
+            </div>
+          </article>
+
+          <article className={s.modeloCard} data-bside-reveal style={{ "--bside-reveal-delay": "210ms" } as CSSProperties}>
             <div className={s.segmentos} aria-hidden="true">
               <span className={s.segmentoChip}>Pet shop</span>
               <span className={s.segmentoChip}>Clínica</span>
@@ -444,16 +589,10 @@ function Modelos() {
             </div>
             <h3 className={s.h3}>Seu segmento</h3>
             <p className={s.modeloTexto}>
-              Pet shop, clínica, oficina, loja: o modelo muda, o padrão é o
-              mesmo. Me conta o seu caso que eu mostro o que faz sentido.
+              Pet shop, clínica, oficina, loja: o modelo muda, o padrão é o mesmo. Me conta o seu caso que eu mostro o que faz sentido.
             </p>
             <div className={s.modeloAcoes}>
-              <a
-                className={`${s.btn} ${s.btnPrimary} ${s.btnSmall}`}
-                href={wa(WA_MSG.cardSegmento)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a className={`${s.btn} ${s.btnPrimary} ${s.btnSmall}`} href={wa(WA_MSG.cardSegmento)} target="_blank" rel="noopener noreferrer">
                 Falar no WhatsApp
               </a>
             </div>
@@ -466,7 +605,7 @@ function Modelos() {
 
 function Precos() {
   return (
-    <section className={s.precos} id="precos">
+    <section className={s.precos} id="precos" data-bside-reveal>
       <div className={s.container}>
         <p className={s.kicker}>Preços</p>
         <h2 className={s.h2}>Preço na tela, sem enrolação.</h2>
@@ -476,7 +615,7 @@ function Precos() {
         </p>
 
         <div className={s.precosGrade}>
-          <article className={s.precoCard}>
+          <article className={s.precoCard} data-bside-reveal style={{ "--bside-reveal-delay": "0ms" } as CSSProperties}>
             <div className={s.precoTopo}>
               <p className={s.precoLabel}>Para começar</p>
             </div>
@@ -517,7 +656,7 @@ function Precos() {
             </a>
           </article>
 
-          <article className={`${s.precoCard} ${s.precoDestaque}`}>
+          <article className={`${s.precoCard} ${s.precoDestaque}`} data-bside-reveal style={{ "--bside-reveal-delay": "80ms" } as CSSProperties}>
             <span className={s.selo}>Recomendado</span>
             <p className={s.precoLabel}>Para o dia a dia</p>
             <h3 className={s.h3}>Vitrine que Vende</h3>
@@ -564,7 +703,7 @@ function Precos() {
             </a>
           </article>
 
-          <article className={s.precoCard}>
+          <article className={s.precoCard} data-bside-reveal style={{ "--bside-reveal-delay": "160ms" } as CSSProperties}>
             <div className={s.precoTopo}>
               <p className={s.precoLabel}>Para crescer</p>
             </div>
@@ -644,12 +783,12 @@ function Precos() {
 
 function ComoFunciona() {
   return (
-    <section className={s.como} id="como-funciona">
+    <section className={s.como} id="como-funciona" data-bside-reveal>
       <div className={s.container}>
         <p className={s.kicker}>Como funciona</p>
         <ol className={s.passos}>
           {PASSOS.map((passo, indice) => (
-            <li className={s.passo} key={passo.num}>
+            <li className={s.passo} key={passo.num} data-bside-reveal style={{ "--bside-reveal-delay": `${indice * 70}ms` } as CSSProperties}>
               <span className={s.passoNum}>{passo.num}</span>
               <h3 className={s.h3}>{passo.titulo}</h3>
               <p className={s.passoLinha}>{passo.linha}</p>
@@ -683,10 +822,10 @@ function ComoFunciona() {
 
 function Compromissos() {
   return (
-    <section className={s.compromissos} id="compromissos">
+    <section className={s.compromissos} id="compromissos" data-bside-reveal>
       <div className={s.container}>
         <p className={s.kicker}>Nosso compromisso</p>
-        <ul className={s.compromissosLista}>
+        <ul className={s.compromissosLista} data-bside-reveal>
           <li>
             <CheckIcon />
             Escopo escrito antes de qualquer pagamento: você sabe exatamente o
@@ -788,12 +927,12 @@ const FAQ = [
 
 function Faq() {
   return (
-    <section className={s.faq} id="faq">
+    <section className={s.faq} id="faq" data-bside-reveal>
       <div className={s.container}>
         <p className={s.kicker}>Perguntas frequentes</p>
         <div className={s.faqLista}>
           {FAQ.map((item) => (
-            <details className={s.faqItem} key={item.q}>
+            <details className={s.faqItem} key={item.q} data-bside-reveal>
               <summary className={s.faqPergunta}>
                 <span>{item.q}</span>
                 <span className={s.faqMarcador} aria-hidden="true" />
@@ -811,7 +950,7 @@ function CtaFinal() {
   return (
     <section className={s.cta} id="orcamento">
       <div className={s.scanlinesEscuro} aria-hidden="true" />
-      <div className={`${s.container} ${s.ctaInterno}`}>
+      <div className={`${s.container} ${s.ctaInterno}`} data-bside-reveal>
         <h2 className={s.ctaTitulo}>Me chama no WhatsApp e tira a ideia do papel.</h2>
         <p className={s.ctaSub}>
           Sem compromisso: você diz o que precisa, eu passo o valor e mostro a

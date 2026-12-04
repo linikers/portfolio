@@ -80,7 +80,7 @@ export default function AgendamentoOnlinePage() {
           </Link>
         </header>
 
-        <section className={s.hero}>
+        <section className={s.hero} data-bside-reveal>
           <p className={s.kicker}>Agendamento online</p>
           <h1 className={s.h1}>O cliente marca sozinho, até às 23h.</h1>
           <p className={s.lead}>
@@ -93,7 +93,7 @@ export default function AgendamentoOnlinePage() {
           </a>
         </section>
 
-        <section className={s.secao}>
+        <section className={s.secao} data-bside-reveal>
           <h2 className={s.h2}>O horário que se perde no silêncio</h2>
           <p className={s.texto}>
             Quem decide marcar um corte, uma limpeza de pele ou uma consulta costuma decidir fora
@@ -106,7 +106,7 @@ export default function AgendamentoOnlinePage() {
           </p>
         </section>
 
-        <section className={s.secao}>
+        <section className={s.secao} data-bside-reveal>
           <h2 className={s.h2}>Como funciona</h2>
           <ol className={s.passos}>
             <li className={s.passo}>
@@ -134,7 +134,7 @@ export default function AgendamentoOnlinePage() {
           </ol>
         </section>
 
-        <section className={s.secao}>
+        <section className={s.secao} data-bside-reveal>
           <h2 className={s.h2}>O que você recebe</h2>
           <ul className={s.lista}>
             <li>Agenda aberta 24 horas, com os horários livres atualizados sozinhos</li>
@@ -145,7 +145,7 @@ export default function AgendamentoOnlinePage() {
           </ul>
         </section>
 
-        <section className={s.secao}>
+        <section className={s.secao} data-bside-reveal>
           <h2 className={s.h2}>Para quem serve</h2>
           <p className={s.texto}>
             Barbearia, salão de beleza, clínica, estética, pet shop, estúdio de tatuagem,
@@ -154,7 +154,7 @@ export default function AgendamentoOnlinePage() {
           </p>
         </section>
 
-        <section className={s.secao}>
+        <section className={s.secao} data-bside-reveal>
           <h2 className={s.h2}>Perguntas frequentes</h2>
           <div className={s.faq}>
             {PERGUNTAS.map((p) => (
@@ -166,7 +166,7 @@ export default function AgendamentoOnlinePage() {
           </div>
         </section>
 
-        <section className={s.fechamento}>
+        <section className={s.fechamento} data-bside-reveal>
           <h2 className={s.h2}>Quer ver a sua agenda funcionando?</h2>
           <p className={s.texto}>
             Você vê a prévia antes de pagar e não precisa passar senha nem código. A BS Studio
