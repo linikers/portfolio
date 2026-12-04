@@ -69,6 +69,47 @@ export default function Ferramentas() {
         </Typography>
       </Box>
 
+      {/* Produto: CRM */}
+      <Box
+        sx={{
+          mb: 6,
+          p: 3,
+          border: "1px solid var(--border)",
+          background: "var(--surface)",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: 2,
+          flexWrap: "wrap",
+        }}
+      >
+        <Box>
+          <Typography sx={{ fontFamily: "inherit", fontSize: "0.6rem", letterSpacing: 3, color: "var(--accent)", textTransform: "uppercase", mb: 0.5 }}>
+            ◆ produto
+          </Typography>
+          <Typography sx={{ fontFamily: "inherit", fontWeight: 700, fontSize: "1.1rem", color: "var(--text)", mb: 0.5 }}>
+            CRM WhatsApp com IA
+          </Typography>
+          <Typography sx={{ fontFamily: "inherit", fontSize: "0.8rem", color: "text.secondary" }}>
+            Atendimento, funil e Pix no mesmo lugar. A Márcia atende e você fecha.
+          </Typography>
+        </Box>
+        <Button
+          href="/crm"
+          variant="contained"
+          sx={{
+            bgcolor: "var(--accent)",
+            color: "var(--accent-contrast)",
+            fontFamily: "inherit",
+            fontWeight: 600,
+            whiteSpace: "nowrap",
+            "&:hover": { bgcolor: "var(--accent)" },
+          }}
+        >
+          VER O CRM →
+        </Button>
+      </Box>
+
       {/* Skill Cards */}
       <Grid2 container spacing={3} sx={{ mb: 6 }}>
         {skillCards.map((card) => (
