@@ -1,8 +1,14 @@
 // /api/prospects/search - busca negocios via Google Places API
 import type { NextApiRequest, NextApiResponse } from "next";
+import { exigirAdmin } from "@/lib/adminAuth";
 
 const OSM_SEARCH = "https://nominatim.openstreetmap.org/search";
-const GOOGLE_KEY = "AIzaSyAisMdXHXxQWJQ4JNf9Hdw4hvok_wJPu10";
+/**
+ * Chave do Google Places: vinha HARDCODED aqui, e este repo é público.
+ * Agora vem do ambiente (GOOGLE_PLACES_KEY) e sem ela a rota responde 503 em vez
+ * de vazar uma credencial viva no bundle do servidor.
+ */
+const GOOGLE_KEY = process.env.GOOGLE_PLACES_KEY;
 const FETCH_TIMEOUT = 5000;
 
 async function fetchFast(url: string, options: RequestInit = {}, timeoutMs = FETCH_TIMEOUT) {
@@ -17,6 +23,15 @@ async function fetchFast(url: string, options: RequestInit = {}, timeoutMs = FET
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
+
+  // Ferramenta de prospecção: só admin logado. Antes era pública e qualquer um
+  // minerava dados na conta Google do dono.
+  const sessao = await exigirAdmin(req, res);
+  if (!sessao) return;
+
+  if (!GOOGLE_KEY) {
+    return res.status(503).json({ error: "GOOGLE_PLACES_KEY não configurada" });
+  }
 
   const { q } = req.query;
 

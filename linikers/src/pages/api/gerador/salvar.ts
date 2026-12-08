@@ -4,6 +4,7 @@ import formidable from "formidable";
 import { getAdminFirestore, getAdminStorage } from "@/lib/firebaseAdmin";
 import { Timestamp } from "firebase-admin/firestore";
 import { v2 as cloudinary } from "cloudinary";
+import { exigirAdmin } from "@/lib/adminAuth";
 
 // Configuração do Cloudinary
 cloudinary.config({
@@ -23,6 +24,10 @@ export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse,
 ) {
+
+  // Rota administrativa: antes era pública e gastava a chave/cota do dono.
+  const sessao = await exigirAdmin(req, res);
+  if (!sessao) return;
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
   }
