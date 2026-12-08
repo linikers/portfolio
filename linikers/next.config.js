@@ -5,6 +5,37 @@ const nextConfig = {
 const path = require("path");
 module.exports = {
   ...nextConfig,
+  /**
+   * Headers de segurança. Ausência total até 08/12/2026: o site podia ser
+   * emoldurado por terceiro (clickjacking), o MIME era "adivinhado" pelo
+   * navegador e não havia HSTS.
+   *
+   * CSP entra em Report-Only de propósito: o app usa estilo inline (MUI/Tailwind)
+   * e script inline do Next; publicar a política como bloqueio quebraria página.
+   * Report-only coleta as violações sem derrubar nada — vira bloqueio depois de
+   * uma semana de relatório limpo.
+   */
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+          { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
+          {
+            key: "Content-Security-Policy-Report-Only",
+            value:
+              "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; " +
+              "style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; " +
+              "connect-src 'self' https:; frame-ancestors 'self'; base-uri 'self'",
+          },
+        ],
+      },
+    ];
+  },
   images: {
     domains: [
       'github-readme-stats.vercel.app',

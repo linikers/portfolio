@@ -5,6 +5,7 @@ import type { NextApiRequest, NextApiResponse } from "next";
 import { generateText } from "@/lib/ia/groq";
 import { getSystemPrompt } from "@/lib/ia/context";
 import type { GerarPromptBody } from "@/lib/ia/context";
+import { exigirAdmin } from "@/lib/adminAuth";
 
 interface SuccessResponse {
   prompt: string;
@@ -35,6 +36,10 @@ export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse<SuccessResponse | ErrorResponse>,
 ): Promise<void> {
+
+  // Rota administrativa: antes era pública e gastava a chave/cota do dono.
+  const sessao = await exigirAdmin(req, res);
+  if (!sessao) return;
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     res.status(405).json({ error: "Método não permitido. Use POST." });
