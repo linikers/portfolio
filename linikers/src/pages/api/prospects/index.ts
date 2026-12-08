@@ -2,6 +2,7 @@
 // Persistencia: memoria (intra-instancia) + /tmp (Vercel writable)
 import type { NextApiRequest, NextApiResponse } from "next";
 import fs from "fs";
+import { exigirAdmin } from "@/lib/adminAuth";
 
 const TMP_PATH = "/tmp/prospects.json";
 
@@ -39,7 +40,12 @@ function writeProspects(data: Prospect[]) {
   try { fs.writeFileSync(TMP_PATH, JSON.stringify(data, null, 2)); } catch {}
 }
 
-export default function handler(req: NextApiRequest, res: NextApiResponse) {
+export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+  // CRM de prospecção: só admin logado. Antes era pública para leitura e escrita
+  // (gravava em /tmp) — qualquer um lia a carteira e inseria lead falso.
+  const sessao = await exigirAdmin(req, res);
+  if (!sessao) return;
+
   const { method } = req;
 
   switch (method) {
