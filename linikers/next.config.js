@@ -51,6 +51,10 @@ module.exports = {
     return [
       { source: "/bside/pousada/modelo", destination: "/bside/pousada/modelo/index.html" },
       { source: "/bside/pousada/modelo/", destination: "/bside/pousada/modelo/index.html" },
+      // Oferta de pousada (turma de lançamento). HTML autônomo em
+      // public/bside/pousadas — a rota limpa só existe por causa deste rewrite.
+      { source: "/bside/pousadas", destination: "/bside/pousadas/index.html" },
+      { source: "/bside/pousadas/", destination: "/bside/pousadas/index.html" },
     ];
   },
   webpack: (config, { dev, isServer }) => {
