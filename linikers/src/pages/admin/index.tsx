@@ -13,6 +13,7 @@ import {
 import Link from "next/link";
 
 const modules = [
+  { href: "/admin/painel", label: "Painel", icon: <InsightsIcon />, desc: "Aprovações, agentes e operação da Bside" },
   { href: "/admin/visao", label: "Visão do site", icon: <InsightsIcon />, desc: "Visitas, cliques no WhatsApp e origem do lead" },
   { href: "/admin/servicos", label: "Serviços", icon: <InventoryIcon />, desc: "Catálogo, preços e recorrência" },
   { href: "/admin/dashboard", label: "Dashboard", icon: <DashboardIcon />, desc: "Métricas e visão geral" },
