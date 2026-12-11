@@ -1,0 +1,98 @@
+{
+  "geradoEm": "2026-12-10T18:54:27Z",
+  "janela": "snapshot 10/12/2026 18:54 UTC · sem integração em tempo real",
+  "kpis": [
+    {
+      "rotulo": "Precisa de você",
+      "valor": "4",
+      "detalhe": "1 conteúdo · 2 prévias · 1 preço"
+    },
+    {
+      "rotulo": "Leads parados +48h",
+      "valor": "11",
+      "detalhe": "pousadas com a bola nossa"
+    },
+    {
+      "rotulo": "Orçamentos",
+      "valor": "1",
+      "detalhe": "PitStop · retomar em 21/01"
+    },
+    {
+      "rotulo": "Vendas",
+      "valor": "0",
+      "detalhe": "1.051 contatos ativos"
+    }
+  ],
+  "aprovacoes": [
+    {
+      "tipo": "Conteúdo",
+      "titulo": "Pacote S51 sem arte e sem legenda",
+      "detalhe": "O verificador reprovou o pacote vazio e removeu o manifesto. A Duda precisa refazer ou a semana é pulada.",
+      "acao": "Revisar pacote",
+      "href": "/admin/dashboard"
+    },
+    {
+      "tipo": "Prévia",
+      "titulo": "Modelo de pousada aprovado",
+      "detalhe": "Layout aprovado em 10/12. Pode ser usado com nome e cidade do lead; a versão final recebe foto e logo.",
+      "acao": "Abrir modelo",
+      "href": "https://marketing.linikers.cloud/modelos/modelo-pousada-vista-da-serra/"
+    },
+    {
+      "tipo": "Prévia",
+      "titulo": "Modelo de restaurante",
+      "detalhe": "Mesmo serviço em outro segmento: cardápio com pedido no WhatsApp, sem comissão de delivery.",
+      "acao": "Abrir modelo",
+      "href": "https://marketing.linikers.cloud/modelos/modelo-restaurante-cantina-da-praca/"
+    },
+    {
+      "tipo": "Preço",
+      "titulo": "Escopo da pousada R$ 999",
+      "detalhe": "Definido em 10/12: entrega em até 10 dias; renovação inclui domínio e hospedagem. Falta registrar no catálogo público.",
+      "acao": "Ver catálogo",
+      "href": "/admin/servicos"
+    }
+  ],
+  "pousadas": {
+    "threads": 18,
+    "responderam": 9,
+    "soAutomacao": 5,
+    "semResposta": 4,
+    "paradas48h": 11,
+    "nota": "5 automações tratam a abordagem como pedido de reserva. Cidade errada em 3 de 18 conversas."
+  },
+  "instagram": {
+    "perfil": "@bsidedigitalstudio",
+    "seguidores": 29,
+    "posts": 8,
+    "viewsReel": 1389,
+    "origemCrm": 0,
+    "nota": "Nenhum contato com origem Instagram registrada; o canal ainda não é mensurável."
+  },
+  "agentes": [
+    {
+      "nome": "Márcia",
+      "area": "Atendimento",
+      "status": "Ativo",
+      "detalhe": "Responde e classifica. Trava em preço, prazo, prévia e cidade errada."
+    },
+    {
+      "nome": "Duda",
+      "area": "Conteúdo",
+      "status": "Ativo",
+      "detalhe": "Pacote semanal na quinta. Nada publica sem aprovação."
+    },
+    {
+      "nome": "Caio",
+      "area": "Estratégia",
+      "status": "Atenção",
+      "detalhe": "Análises em arquivo; ainda sem painel próprio."
+    },
+    {
+      "nome": "Verificador",
+      "area": "Publicação",
+      "status": "Pronto",
+      "detalhe": "6/6 testes. Bloqueia 4:5, legenda inválida e duplicata; confere a mídia servida."
+    }
+  ]
+}
