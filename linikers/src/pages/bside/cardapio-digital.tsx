@@ -96,6 +96,20 @@ export default function CardapioDigitalPage() {
           </a>
         </section>
 
+        <figure className={s.fotoFig} data-bside-reveal>
+          <img
+            className={s.fotoImg}
+            src="/bside/fotos/restaurante-dono-cliente.jpg"
+            alt="Dono de restaurante entregando a sacola para uma cliente no balcão"
+            loading="lazy"
+            width={1024}
+            height={768}
+          />
+          <figcaption className={s.fotoLegenda}>
+            Do celular do cliente ao balcão: o pedido sai montado e não vira três mensagens soltas.
+          </figcaption>
+        </figure>
+
         <section className={s.secao} data-bside-reveal>
           <h2 className={s.h2}>Por que o pedido se perde hoje</h2>
           <p className={s.texto}>

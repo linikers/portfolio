@@ -320,6 +320,25 @@ export default function CRM() {
         </Container>
       </Box>
 
+      {/* Foto */}
+      <Box component="figure" sx={{ m: 0, borderBottom: "1px solid var(--border)" }}>
+        <Container maxWidth="lg" sx={{ py: { xs: 5, md: 7 } }}>
+          <Box
+            component="img"
+            src="/bside/fotos/crm-pousada.jpg"
+            alt="Dona de uma pousada respondendo no celular atrás do balcão"
+            loading="lazy"
+            width={1024}
+            height={768}
+            sx={{ display: "block", width: "100%", height: "auto", border: "1px solid var(--border)" }}
+          />
+          <Typography component="figcaption" sx={{ fontSize: "0.8rem", color: "var(--muted)", mt: 1.5 }}>
+            Quem responde primeiro vende. O CRM organiza o que já acontece no balcão — e avisa
+            quando alguém está esperando resposta.
+          </Typography>
+        </Container>
+      </Box>
+
       {/* Dor */}
       <Box sx={{ py: { xs: 6, md: 9 }, background: "var(--surface-2)", borderBottom: "1px solid var(--border)" }}>
         <Container maxWidth="lg">
