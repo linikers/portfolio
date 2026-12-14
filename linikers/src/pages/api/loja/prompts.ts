@@ -6,6 +6,7 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { Timestamp } from "firebase-admin/firestore";
 import { getAdminFirestore } from "@/lib/firebaseAdmin";
+import { exigirAdmin } from "@/lib/adminAuth";
 
 interface PromptDoc {
   title: string;
@@ -47,11 +48,16 @@ interface PostSuccessResponse {
 }
 
 function serializePrompt(id: string, data: PromptDoc): PromptResponse {
+  const completo = data.content || "";
+  const pago = (data.price ?? 0) > 0;
   return {
     id,
     title: data.title || "",
     description: data.description || "",
-    content: data.content || "",
+    // Prompt pago nunca sai inteiro na listagem pública (só prévia de 300 chars).
+    content: pago
+      ? completo.slice(0, 300) + (completo.length > 300 ? "..." : "")
+      : completo,
     category: data.category || "outro",
     platform: data.platform || "geral",
     price: data.price ?? 0,
@@ -131,8 +137,11 @@ export default async function handler(
     return;
   }
 
-  // ——— POST: criar ou atualizar ———
+  // ——— POST: criar ou atualizar (somente admin autenticado) ———
   if (req.method === "POST") {
+    const sessao = await exigirAdmin(req, res);
+    if (!sessao) return;
+
     if (!isValidPostBody(req.body)) {
       res.status(400).json({
         error:

@@ -2,12 +2,16 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { Timestamp } from "firebase-admin/firestore";
 import { getAdminFirestore } from "@/lib/firebaseAdmin";
+import { exigirAdmin } from "@/lib/adminAuth";
 import type { IPost } from "@/types/propaganda";
 
 export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse,
 ) {
+  const sessao = await exigirAdmin(req, res);
+  if (!sessao) return;
+
   const db = getAdminFirestore();
   const postsCollection = db.collection("posts");
 

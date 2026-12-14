@@ -2,6 +2,7 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import fs from "fs";
 import { Prospect } from "./index";
+import { exigirAdmin } from "@/lib/adminAuth";
 
 const TMP_PATH = "/tmp/prospects.json";
 
@@ -18,6 +19,9 @@ function writeProspects(data: Prospect[]) {
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
+
+  const sessao = await exigirAdmin(req, res);
+  if (!sessao) return;
 
   const contentType = req.headers["content-type"] || "";
 
