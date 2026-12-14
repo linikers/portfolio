@@ -67,7 +67,13 @@ function ignorar(path: string): boolean {
 }
 
 function podeMedir(): boolean {
-  return typeof window !== "undefined" && typeof document !== "undefined";
+  if (typeof window === "undefined" || typeof document === "undefined") return false;
+  // Captura local (dev/QA) não pode contaminar o painel de produção.
+  const host = window.location.hostname;
+  if (host === "localhost" || host === "127.0.0.1" || host === "0.0.0.0" || host.endsWith(".local")) {
+    return false;
+  }
+  return true;
 }
 
 function novoId(): string {
