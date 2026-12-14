@@ -7,6 +7,7 @@ import Box from "@mui/material/Box";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AdminGuard from "@/components/admin/AdminGuard";
+import AdminShell from "@/components/admin/AdminShell";
 import Head from "next/head";
 import "@/styles/globals.scss";
 import { instalarConversaoWhatsApp } from "@/lib/conversaoWhatsapp";
@@ -118,6 +119,11 @@ export default function MyApp({ Component, pageProps }: AppProps) {
   const ehAdminProtegido =
     router.pathname === "/admin" ||
     (router.pathname.startsWith("/admin/") && router.pathname !== "/admin/login");
+
+  // O centro de controle tem casca própria (menu lateral) e não usa Navbar/Footer
+  // do site: dentro do /admin a navegação é o menu, e o rodapé de marketing só
+  // atrapalha. O login fica de fora para continuar sendo tela limpa.
+  const ehAdmin = ehAdminProtegido;
 
   useEffect(() => {
     if (ehBside) {
@@ -237,17 +243,19 @@ export default function MyApp({ Component, pageProps }: AppProps) {
             ...(ehBside ? { bgcolor: "#0A1628" } : {}),
           }}
         >
-          {!ehBside && <Navbar modo={ehBside ? "dark" : modo} />}
+          {!ehBside && !ehAdmin && <Navbar modo={ehBside ? "dark" : modo} />}
           <Box component="main" sx={{ flex: 1 }}>
             {ehAdminProtegido ? (
               <AdminGuard>
-                <Component {...pageProps} />
+                <AdminShell>
+                  <Component {...pageProps} />
+                </AdminShell>
               </AdminGuard>
             ) : (
               <Component {...pageProps} />
             )}
           </Box>
-          {!ehBside && <Footer />}
+          {!ehBside && !ehAdmin && <Footer />}
         </Box>
       </MuiThemeProvider>
     </>
