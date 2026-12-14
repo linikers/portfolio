@@ -92,7 +92,7 @@ export const MENU: GrupoMenu[] = [
   {
     grupo: "Automação",
     itens: [
-      { label: "Execuções", href: "/admin/automacao", icon: <ScheduleIcon fontSize="small" />, pendente: true },
+      { label: "Agentes e execuções", href: "/admin/agentes", icon: <ScheduleIcon fontSize="small" /> },
       { label: "Quadros kanban", href: "/admin/kanban", icon: <KanbanIcon fontSize="small" />, pendente: true },
       { label: "WhatsApp", href: "/admin/whatsapp", icon: <ChatIcon fontSize="small" />, pendente: true },
     ],
@@ -122,6 +122,34 @@ export default function AdminShell({ children }: { children: ReactNode }) {
   useEffect(() => {
     setAberto(false);
   }, [router.pathname]);
+
+  // Sessão conferida de tempos em tempos e ao voltar para a aba: cookie expirado
+  // (5 dias) não pode virar tela de erro no meio do trabalho — volta para o login
+  // guardando a página atual para retomar depois de entrar.
+  useEffect(() => {
+    let vivo = true;
+    const conferir = async () => {
+      try {
+        const r = await fetch("/api/admin/session", {
+          credentials: "same-origin",
+          cache: "no-store",
+        });
+        if (vivo && r.status === 401) {
+          router.replace(`/admin/login?next=${encodeURIComponent(router.asPath)}`);
+        }
+      } catch {
+        // rede instável não desloga ninguém
+      }
+    };
+    const timer = window.setInterval(conferir, 60_000);
+    window.addEventListener("focus", conferir);
+    conferir();
+    return () => {
+      vivo = false;
+      window.clearInterval(timer);
+      window.removeEventListener("focus", conferir);
+    };
+  }, [router]);
 
   async function sair() {
     await fetch("/api/admin/session", { method: "DELETE", credentials: "same-origin" }).catch(() => undefined);
