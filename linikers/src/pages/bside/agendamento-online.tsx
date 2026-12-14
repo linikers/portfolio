@@ -94,6 +94,20 @@ export default function AgendamentoOnlinePage() {
           </a>
         </section>
 
+        <figure className={s.fotoFig} data-bside-reveal>
+          <img
+            className={s.fotoImg}
+            src="/bside/fotos/salao-interacao.jpg"
+            alt="Cabeleireira e cliente rindo juntas no salão"
+            loading="lazy"
+            width={1024}
+            height={768}
+          />
+          <figcaption className={s.fotoLegenda}>
+            A agenda responde quando o cliente lembra: à noite, no domingo, no meio do expediente.
+          </figcaption>
+        </figure>
+
         <section className={s.secao} data-bside-reveal>
           <h2 className={s.h2}>O horário que se perde no silêncio</h2>
           <p className={s.texto}>

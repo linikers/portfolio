@@ -15,8 +15,8 @@ import s from "@/styles/bside-servico.module.scss";
  *
  * Regras da casa que valem aqui:
  * - índice da página é indexável (diferente das demos, que são noindex);
- * - NÃO existe preço ratificado para este serviço: a página diz que o valor fecha
- *   pelo volume de notas e devolve a pergunta, nunca inventa mensalidade;
+ * - preço definido pelo dono em 14/12/2026: R$ 99 por mês (antes a página dizia que
+ *   o valor fechava pelo volume de notas); mudou a tabela, muda aqui;
  * - não prometer prazo fiscal nem substituir o sistema emissor do escritório;
  * - nunca pedir senha, código ou certificado digital.
  */
@@ -40,7 +40,7 @@ const PERGUNTAS = [
   },
   {
     q: "Quanto custa?",
-    r: "Depende do volume de notas que o escritório processa por mês. A gente olha o número real de documentos e fecha o valor por escrito, sem mensalidade inventada.",
+    r: "R$ 99 por mês. Inclui a consulta pela chave (NF-e, NFS-e, CT-e, MDF-e e NFC-e), a conferência da assinatura, o DANFE em PDF e os XML organizados por cliente e competência.",
   },
   {
     q: "Vocês pedem senha ou certificado?",
@@ -103,6 +103,20 @@ export default function NotaFiscalPage() {
             Quero conferir minhas notas →
           </a>
         </section>
+
+        <figure className={s.fotoFig} data-bside-reveal>
+          <img
+            className={s.fotoImg}
+            src="/bside/fotos/nota-fiscal-maos.jpg"
+            alt="Mãos conferindo um documento na mesa de trabalho iluminada por luminária"
+            loading="lazy"
+            width={1024}
+            height={768}
+          />
+          <figcaption className={s.fotoLegenda}>
+            Conferir uma nota é rotina. Conferir a carteira inteira com o mesmo critério é o que muda o mês do escritório.
+          </figcaption>
+        </figure>
 
         <section className={s.secao} data-bside-reveal>
           <h2 className={s.h2}>Onde o XML se perde hoje</h2>
@@ -188,6 +202,23 @@ export default function NotaFiscalPage() {
         </section>
 
         <section className={s.secao} data-bside-reveal>
+          <h2 className={s.h2}>Quanto custa</h2>
+          <div className={s.preco}>
+            <p className={s.precoValor}>
+              R$ 99 <small>/mês</small>
+            </p>
+            <p className={s.precoNota}>
+              Consulta pela chave (NF-e, NFS-e, CT-e, MDF-e e NFC-e), conferência da assinatura,
+              DANFE em PDF e os arquivos organizados por cliente e competência. A primeira
+              conferência sai como teste no WhatsApp, sem cadastro.
+            </p>
+            <a className={s.cta} href={link} rel="noopener">
+              Quero conferir minhas notas →
+            </a>
+          </div>
+        </section>
+
+        <section className={s.secao} data-bside-reveal>
           <h2 className={s.h2}>O que o serviço faz — e o que não faz</h2>
           <ul className={s.lista}>
             <li>Faz: consulta NF-e, NFS-e, CT-e, MDF-e e NFC-e pela chave de acesso</li>
@@ -224,8 +255,7 @@ export default function NotaFiscalPage() {
           <h2 className={s.h2}>Quer ver com as suas notas?</h2>
           <p className={s.texto}>
             Manda uma chave de acesso no WhatsApp e a gente devolve a conferência dela. Serve como
-            teste, sem cadastro e sem pedir senha. O valor do serviço fecha pelo volume de notas do
-            escritório, por escrito.
+            teste, sem cadastro e sem pedir senha. O serviço custa R$ 99 por mês.
           </p>
           <a className={s.cta} href={link} rel="noopener">
             Chamar no WhatsApp →
