@@ -3,6 +3,7 @@ import type { NextApiRequest, NextApiResponse } from "next";
 import fs from "fs";
 import path from "path";
 import { getAdminFirestore } from "@/lib/firebaseAdmin";
+import { exigirAdmin } from "@/lib/adminAuth";
 
 export default async function handler(
   req: NextApiRequest,
@@ -10,6 +11,9 @@ export default async function handler(
 ) {
   if (req.method !== "POST")
     return res.status(405).json({ error: "Method not allowed" });
+
+  const sessao = await exigirAdmin(req, res);
+  if (!sessao) return;
 
   const { id, published, promptData } = req.body;
   if (!id) return res.status(400).json({ error: "id required" });
