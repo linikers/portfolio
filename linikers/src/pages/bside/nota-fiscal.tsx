@@ -162,6 +162,43 @@ export default function NotaFiscalPage() {
         </section>
 
         <section className={s.secao} data-bside-reveal>
+          <h2 className={s.h2}>Manual agora, com conferência por rotina</h2>
+          <div className={s.comparativo}>
+            <div className={s.coluna}>
+              <h3>Hoje, sem o serviço</h3>
+              <ul>
+                <li>XML chega por WhatsApp, e-mail, pasta e portal</li>
+                <li>Chave consultada uma a uma no site da Sefaz</li>
+                <li>DANFE baixado só quando o cliente cobra</li>
+                <li>Arquivo salvo em pasta sem critério, ou perdido</li>
+                <li>Conferência no fim do mês, em cima do prazo</li>
+              </ul>
+            </div>
+            <div className={`${s.coluna} ${s.colunaAuto}`}>
+              <h3>Com a conferência</h3>
+              <ul>
+                <li>Chave ou XML enviado no mesmo WhatsApp do escritório</li>
+                <li>Situação na Sefaz e assinatura conferidas de volta</li>
+                <li>DANFE em PDF gerado do arquivo autorizado</li>
+                <li>XML guardado por cliente e por mês</li>
+                <li>Base pronta para SPED e eSocial</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section className={s.secao} data-bside-reveal>
+          <h2 className={s.h2}>O que o serviço faz — e o que não faz</h2>
+          <ul className={s.lista}>
+            <li>Faz: consulta NF-e, NFS-e, CT-e, MDF-e e NFC-e pela chave de acesso</li>
+            <li>Faz: confere o XML recebido e a assinatura, aponta o que está fora do padrão</li>
+            <li>Faz: gera o DANFE em PDF e organiza os arquivos por cliente e competência</li>
+            <li>Não faz: emitir nota, cancelar, substituir o sistema emissor ou o certificado</li>
+            <li>Não pede senha, código nem certificado digital em nenhum momento</li>
+          </ul>
+        </section>
+
+        <section className={s.secao} data-bside-reveal>
           <h2 className={s.h2}>Para quem serve</h2>
           <p className={s.texto}>
             Escritório de contabilidade com carteira de clientes, departamento fiscal de empresa

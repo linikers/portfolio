@@ -153,6 +153,36 @@ export default function CardapioDigitalPage() {
         </section>
 
         <section className={s.secao} data-bside-reveal>
+          <h2 className={s.h2}>Veja o cardápio de exemplo</h2>
+          <div className={s.demoBox}>
+            <p>
+              A demonstração é uma pizzaria de verdade: escolha os itens, monte o pedido e veja a
+              mensagem que chega no WhatsApp. É exatamente o que o seu cliente vai fazer.
+            </p>
+            <Link className={s.demoLink} href="/bside/cardapio-demo">
+              Testar o cardápio de exemplo →
+            </Link>
+          </div>
+        </section>
+
+        <section className={s.secao} data-bside-reveal>
+          <h2 className={s.h2}>Quanto custa</h2>
+          <div className={s.preco}>
+            <p className={s.precoValor}>
+              R$ 397 <small>a partir de, no primeiro ano</small>
+            </p>
+            <p className={s.precoNota}>
+              Cardápio digital avulso, com hospedagem e manutenção inclusas no primeiro ano. Com site
+              completo (combo Vitrine que Vende) fica R$ 997, em até 2x sem juros. Do 13º mês em
+              diante, manutenção a partir de R$ 39/mês. Você vê a prévia antes de pagar.
+            </p>
+            <a className={s.cta} href={link} rel="noopener">
+              Quero um cardápio assim →
+            </a>
+          </div>
+        </section>
+
+        <section className={s.secao} data-bside-reveal>
           <h2 className={s.h2}>Para quem serve</h2>
           <p className={s.texto}>
             Restaurante, lanchonete, pizzaria, doceria, açaí, marmita, buffet e food truck. Se o

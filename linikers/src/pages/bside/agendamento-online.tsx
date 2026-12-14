@@ -8,7 +8,8 @@ import s from "@/styles/bside-servico.module.scss";
  *
  * Par da /bside/cardapio-digital: cobre o outro termo que negócio local digita no Google
  * ("agendamento online", "agenda para barbearia", "marcar horário pelo WhatsApp").
- * Indexável e no sitemap. Sem promessa de resultado, sem preço no corpo do texto.
+ * Indexável e no sitemap. Sem promessa de resultado. Preço do 1º ano (R$ 397) e
+ * recorrência do 13º (R$ 30/mês) vêm do CATALOGO da Bside — mudou a tabela, muda aqui.
  */
 
 const PERGUNTAS = [
@@ -143,6 +144,35 @@ export default function AgendamentoOnlinePage() {
             <li>Confirmação automática e lembrete antes do horário, opcional</li>
             <li>Link curto para colar na bio e mandar nas conversas</li>
           </ul>
+        </section>
+
+        <section className={s.secao} data-bside-reveal>
+          <h2 className={s.h2}>Veja a agenda de exemplo</h2>
+          <div className={s.demoBox}>
+            <p>
+              A demonstração é uma agenda de barbearia funcionando: o cliente escolhe o serviço, vê
+              os horários livres e confirma. É o mesmo caminho que o seu cliente vai fazer na sua.
+            </p>
+            <Link className={s.demoLink} href="/bside/agenda-demo">
+              Testar a agenda de exemplo →
+            </Link>
+          </div>
+        </section>
+
+        <section className={s.secao} data-bside-reveal>
+          <h2 className={s.h2}>Quanto custa</h2>
+          <div className={s.preco}>
+            <p className={s.precoValor}>
+              R$ 397 <small>no primeiro ano</small>
+            </p>
+            <p className={s.precoNota}>
+              Primeiro ano com hospedagem e manutenção inclusas, em até 2x sem juros. Do 13º mês em
+              diante fica R$ 30/mês. Você vê a prévia antes de pagar.
+            </p>
+            <a className={s.cta} href={link} rel="noopener">
+              Quero uma agenda assim →
+            </a>
+          </div>
         </section>
 
         <section className={s.secao} data-bside-reveal>
