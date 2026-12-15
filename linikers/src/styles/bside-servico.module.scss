@@ -348,3 +348,27 @@
 .colunaAuto {
   border-color: var(--cyan);
 }
+
+/* Foto quente da seção — espírito: gente em relação, cena vivida (biblioteca §9) */
+.fotoFig {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 24px 8px;
+}
+
+.fotoImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+
+.fotoLegenda {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--dim);
+}
