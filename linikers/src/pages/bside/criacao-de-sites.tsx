@@ -9,7 +9,7 @@ import {
   ListItem,
   ListItemText,
 } from "@mui/material";
-import SEO from "@/components/SEO";
+import BsideSeo from "@/components/bside/Seo";
 import Head from "next/head";
 import { motion } from "framer-motion";
 import { WHATSAPP_NUMERO } from "@/lib/conversaoWhatsapp";
@@ -42,8 +42,8 @@ const jsonLd = {
   name: "Criação de Sites, Landing Pages e Sistemas Sob Medida",
   provider: {
     "@type": "Person",
-    name: "LinikerS - Desenvolvedor Full Stack",
-    url: "https://linikers.cloud",
+    name: "Bside Digital Studio",
+    url: "https://linikers.cloud/bside",
   },
   areaServed: [{ "@type": "Country", name: "Brasil" }],
   description:
@@ -113,10 +113,11 @@ const faq = [
 export default function CriacaoDeSites() {
   return (
     <>
-      <SEO
+      <BsideSeo
         title="Criação de Sites e Sistemas Sob Medida | Orçamento em 24h"
         description={`Seu site ou sistema pronto para vender: landing pages ${precoDe("sites-landing-page")} e lojas virtuais ${precoDe("sites-loja-virtual")}. Next.js, React e Node. Orçamento em 24h no WhatsApp.`}
-        ogImage="/ecommerce-hero.png"
+        ogImage="/bside/og-lp.png"
+        path="/bside/criacao-de-sites"
       />
       <Head>
         <script

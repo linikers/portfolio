@@ -34,11 +34,11 @@ export const ROTAS: RotaSite[] = [
   { path: "/ferramentas", rotulo: "Ferramentas", tipo: "organica", indexavel: true },
 
   // ─── Landing pages de tráfego pago ─────────────────────────────────────────
-  { path: "/consultoria-ia", rotulo: "Consultoria de IA", tipo: "ads", indexavel: true },
-  { path: "/criacao-de-sites", rotulo: "Criação de sites", tipo: "ads", indexavel: true },
-  { path: "/marketing-os", rotulo: "Marketing OS", tipo: "ads", indexavel: true },
-  { path: "/crm", rotulo: "CRM WhatsApp", tipo: "ads", indexavel: true },
-  { path: "/ecommerce-maringa", rotulo: "E-commerce Maringá", tipo: "ads", indexavel: true },
+  { path: "/bside/consultoria-ia", rotulo: "Consultoria de IA", tipo: "ads", indexavel: true },
+  { path: "/bside/criacao-de-sites", rotulo: "Criação de sites", tipo: "ads", indexavel: true },
+  { path: "/bside/marketing-os", rotulo: "Marketing OS", tipo: "ads", indexavel: true },
+  { path: "/bside/crm", rotulo: "CRM WhatsApp", tipo: "ads", indexavel: true },
+  { path: "/bside/ecommerce-maringa", rotulo: "E-commerce Maringá", tipo: "ads", indexavel: true },
   { path: "/autohedge", rotulo: "AutoHedge", tipo: "ads", indexavel: true },
   { path: "/bside/agendamento-online", rotulo: "Bside · Agendamento online", tipo: "ads", indexavel: true },
   { path: "/bside/cardapio-digital", rotulo: "Bside · Cardápio digital", tipo: "ads", indexavel: true },
