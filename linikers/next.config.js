@@ -47,6 +47,24 @@ module.exports = {
   // Fica fora do Pages Router de propósito: é um site one-page autônomo, com
   // CSS e JS próprios, feito para virar site de cliente. O rewrite só resolve
   // o endereço limpo, igual ao dos outros modelos (/bside/<vertical>/modelo).
+  /**
+   * Centralizacao na Bside (15/12/2026): as 5 LPs comerciais sairam da raiz
+   * do portfolio para /bside/*. O endereco antigo responde 308 (permanente,
+   * equivalente ao 301 para o Google) preservando query/UTM.
+   */
+  async redirects() {
+    const pares = [
+      ["crm", "crm"],
+      ["criacao-de-sites", "criacao-de-sites"],
+      ["ecommerce-maringa", "ecommerce-maringa"],
+      ["consultoria-ia", "consultoria-ia"],
+      ["marketing-os", "marketing-os"],
+    ];
+    return pares.flatMap(([de, para]) => [
+      { source: `/${de}`, destination: `/bside/${para}`, permanent: true },
+      { source: `/${de}/`, destination: `/bside/${para}`, permanent: true },
+    ]);
+  },
   async rewrites() {
     return [
       { source: "/bside/pousada/modelo", destination: "/bside/pousada/modelo/index.html" },

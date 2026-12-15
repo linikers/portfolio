@@ -40,7 +40,7 @@ const frentes = [
     titulo: "Sites e landing pages",
     texto:
       "Página que carrega rápido, aparece no Google e leva o visitante para o WhatsApp. Do one-page ao site completo.",
-    href: "/criacao-de-sites",
+    href: "/bside/criacao-de-sites",
     cta: "Ver escopo e prazo",
   },
   {
@@ -48,7 +48,7 @@ const frentes = [
     titulo: "Lojas, painéis e automação",
     texto:
       "E-commerce com PIX, painel de pedidos e integrações sob medida. O sistema acompanha a operação, não o contrário.",
-    href: "/ecommerce-maringa",
+    href: "/bside/ecommerce-maringa",
     cta: "Ver loja e sistema",
   },
   {
@@ -56,7 +56,7 @@ const frentes = [
     titulo: "Consultoria e IA aplicada",
     texto:
       "Precificação, atendimento e análise de dados com agentes que trabalham todo dia. Decisão com número, não com achismo.",
-    href: "/consultoria-ia",
+    href: "/bside/consultoria-ia",
     cta: "Ver consultoria",
   },
 ];

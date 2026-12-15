@@ -95,7 +95,7 @@ export default function Ferramentas() {
           </Typography>
         </Box>
         <Button
-          href="/crm"
+          href="/bside/crm"
           variant="contained"
           sx={{
             bgcolor: "var(--accent)",

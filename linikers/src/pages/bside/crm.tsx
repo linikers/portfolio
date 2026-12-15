@@ -14,7 +14,7 @@ import {
   AccordionSummary,
   AccordionDetails,
 } from "@mui/material";
-import SEO from "@/components/SEO";
+import BsideSeo from "@/components/bside/Seo";
 import Head from "next/head";
 import { servico } from "@/data/servicos";
 
@@ -79,10 +79,11 @@ export default function CRM() {
 
   return (
     <>
-      <SEO
+      <BsideSeo
         title="CRM de WhatsApp com IA — atenda, qualifique e feche"
         description="CRM de WhatsApp com IA, funil de vendas, cobrança Pix e relatórios. A Márcia atende seu lead, qualifica e leva até o fechamento. Sem planilha, a partir de R$ 100/mês."
-        ogImage="/profileImg.jpg"
+        ogImage="/bside/og-lp.png"
+        path="/bside/crm"
       />
       <Head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

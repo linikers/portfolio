@@ -26,7 +26,7 @@ import {
   People,
   Timeline,
 } from "@mui/icons-material";
-import SEO from "@/components/SEO";
+import BsideSeo from "@/components/bside/Seo";
 
 // ─── Packages ───────────────────────────────
 const packages = [
@@ -99,9 +99,9 @@ export default function EcommerceMaringa() {
     name: "Criação de Lojas Virtuais em Maringá",
     serviceType: "Desenvolvimento de e-commerce",
     provider: {
-      "@type": "Person",
-      name: "Liniker Ferreira dos Santos",
-      url: "https://linikers.cloud",
+      "@type": "Organization",
+      name: "Bside Digital Studio",
+      url: "https://linikers.cloud/bside",
     },
     areaServed: [
       { "@type": "City", name: "Maringá" },
@@ -119,10 +119,11 @@ export default function EcommerceMaringa() {
 
   return (
     <>
-      <SEO
+      <BsideSeo
         title="Criação de Lojas Virtuais em Maringá"
         description="Criação de lojas virtuais e landing pages em Maringá. Site profissional em 7 dias com SEO incluso e suporte direto no WhatsApp."
-        canonical="https://linikers.cloud/ecommerce-maringa"
+        path="/bside/ecommerce-maringa"
+        ogImage="/bside/og-lp.png"
       />
       <script
         type="application/ld+json"

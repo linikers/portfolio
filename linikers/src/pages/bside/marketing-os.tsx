@@ -1,5 +1,5 @@
 import { Container, Typography, Box, Button, Card, Grid2 as Grid, List, ListItem, ListItemText } from "@mui/material";
-import SEO from "@/components/SEO";
+import BsideSeo from "@/components/bside/Seo";
 import Head from "next/head";
 import { motion } from "framer-motion";
 import { servico } from "@/data/servicos";
@@ -31,10 +31,11 @@ const sectionSub = { color: "var(--muted)", maxWidth: 600, mb: 6, lineHeight: 1.
 export default function MarketingOS() {
   return (
     <>
-      <SEO
+      <BsideSeo
         title="Marketing OS — O Sistema Operacional do seu Marketing"
         description="Campanhas, leads, canais e operações funcionando em um único sistema. Marketing OS — o sistema operacional do marketing digital."
-        ogImage="/profileImg.jpg"
+        ogImage="/bside/og-lp.png"
+        path="/bside/marketing-os"
       />
       <Head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
