@@ -11,6 +11,7 @@ import {
   Button,
   Card,
   CardContent,
+  Checkbox,
   CircularProgress,
   Container,
   Divider,
@@ -43,7 +44,18 @@ type Financeiro = {
   receitasMes: number;
   despesasMes: number;
   resultado: number;
-  lancamentos: { data: string; tipo: string; descricao: string; valor: number; cliente?: string; recorrente?: boolean }[];
+  pendentes: { receber: number; pagar: number };
+  lancamentos: {
+    id: string;
+    data: string;
+    tipo: string;
+    descricao: string;
+    valor: number;
+    cliente?: string;
+    recorrente?: boolean;
+    status: "pendente" | "confirmado";
+    confirmadoEm: string | null;
+  }[];
   aviso: string | null;
 };
 
@@ -78,6 +90,26 @@ export default function VendasPage() {
   const [erroVendas, setErroVendas] = useState<string | null>(null);
   const [erroFin, setErroFin] = useState<string | null>(null);
   const [carregando, setCarregando] = useState(false);
+  const [salvandoId, setSalvandoId] = useState<string | null>(null);
+
+  const confirmar = useCallback(async (id: string) => {
+    setSalvandoId(id);
+    try {
+      const r = await fetch("/api/admin/financeiro", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id }),
+      });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
+      setFin(j as Financeiro);
+      setErroFin(null);
+    } catch (e) {
+      setErroFin(e instanceof Error ? e.message : "Falha ao confirmar lançamento");
+    } finally {
+      setSalvandoId(null);
+    }
+  }, []);
 
   const carregar = useCallback(async () => {
     setCarregando(true);
@@ -235,41 +267,99 @@ export default function VendasPage() {
         <Divider sx={{ my: 3 }} />
 
         <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1 }}>Financeiro</Typography>
+        <Typography variant="caption" color="text.secondary" sx={{ display: "block", mb: 1.5 }}>
+          Ordem de pagamento/recebimento: o Marcelo lança como pendente; você ticka aqui quando confirmar o pagamento. Os totais contam só o que está confirmado.
+        </Typography>
         {erroFin ? <Alert severity="warning" sx={{ mb: 2 }}>Financeiro: {erroFin}</Alert> : null}
         {fin ? (
-          fin.configurado === false || fin.lancamentos.length === 0 ? (
+          fin.lancamentos.length === 0 ? (
             <Alert severity="info">
               Sem lançamento registrado ainda. Finanças zeradas de propósito — lance em{" "}
               <code>/root/bside-digital/financeiro.json</code> e o painel calcula MRR, receitas/despesas do mês e resultado.
-              Exemplo: <code>{'{"lancamentos":[{"data":"2026-12-15","tipo":"receita","descricao":"Página profissional","valor":397,"cliente":"Nome","recorrente":false}]}'}</code>
+              Exemplo: <code>{'{"lancamentos":[{"id":"2026-12-15-01","data":"2026-12-15","tipo":"receita","descricao":"Página profissional","valor":397,"cliente":"Nome","recorrente":false,"status":"pendente"}]}'}</code>
             </Alert>
           ) : (
-            <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} useFlexGap flexWrap="wrap">
-              <Card variant="outlined" sx={{ flex: "1 1 160px" }}>
-                <CardContent>
-                  <Typography variant="caption" color="text.secondary">MRR (recorrentes)</Typography>
-                  <Typography variant="h6">{MOEDA.format(fin.mrr)}</Typography>
-                </CardContent>
-              </Card>
-              <Card variant="outlined" sx={{ flex: "1 1 160px" }}>
-                <CardContent>
-                  <Typography variant="caption" color="text.secondary">Receitas do mês</Typography>
-                  <Typography variant="h6">{MOEDA.format(fin.receitasMes)}</Typography>
-                </CardContent>
-              </Card>
-              <Card variant="outlined" sx={{ flex: "1 1 160px" }}>
-                <CardContent>
-                  <Typography variant="caption" color="text.secondary">Despesas do mês</Typography>
-                  <Typography variant="h6">{MOEDA.format(fin.despesasMes)}</Typography>
-                </CardContent>
-              </Card>
-              <Card variant="outlined" sx={{ flex: "1 1 160px" }}>
-                <CardContent>
-                  <Typography variant="caption" color="text.secondary">Resultado do mês</Typography>
-                  <Typography variant="h6">{MOEDA.format(fin.resultado)}</Typography>
-                </CardContent>
-              </Card>
-            </Stack>
+            <>
+              <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} useFlexGap flexWrap="wrap" sx={{ mb: 2 }}>
+                <Card variant="outlined" sx={{ flex: "1 1 160px" }}>
+                  <CardContent>
+                    <Typography variant="caption" color="text.secondary">MRR (recorrentes confirmadas)</Typography>
+                    <Typography variant="h6">{MOEDA.format(fin.mrr)}</Typography>
+                  </CardContent>
+                </Card>
+                <Card variant="outlined" sx={{ flex: "1 1 160px" }}>
+                  <CardContent>
+                    <Typography variant="caption" color="text.secondary">Receitas do mês (confirmadas)</Typography>
+                    <Typography variant="h6">{MOEDA.format(fin.receitasMes)}</Typography>
+                  </CardContent>
+                </Card>
+                <Card variant="outlined" sx={{ flex: "1 1 160px" }}>
+                  <CardContent>
+                    <Typography variant="caption" color="text.secondary">Despesas do mês (confirmadas)</Typography>
+                    <Typography variant="h6">{MOEDA.format(fin.despesasMes)}</Typography>
+                  </CardContent>
+                </Card>
+                <Card variant="outlined" sx={{ flex: "1 1 160px" }}>
+                  <CardContent>
+                    <Typography variant="caption" color="text.secondary">Resultado do mês</Typography>
+                    <Typography variant="h6">{MOEDA.format(fin.resultado)}</Typography>
+                  </CardContent>
+                </Card>
+                <Card variant="outlined" sx={{ flex: "1 1 200px" }}>
+                  <CardContent>
+                    <Typography variant="caption" color="text.secondary">A confirmar</Typography>
+                    <Typography variant="caption" color="text.secondary">
+                      Receber {MOEDA.format(fin.pendentes?.receber || 0)} · Pagar {MOEDA.format(fin.pendentes?.pagar || 0)}
+                    </Typography>
+                  </CardContent>
+                </Card>
+              </Stack>
+
+              <TableContainer component={Card} variant="outlined">
+                <Table size="small">
+                  <TableHead>
+                    <TableRow>
+                      <TableCell padding="checkbox">Pago?</TableCell>
+                      <TableCell>Data</TableCell>
+                      <TableCell>Tipo</TableCell>
+                      <TableCell>Descrição</TableCell>
+                      <TableCell align="right">Valor</TableCell>
+                      <TableCell>Status</TableCell>
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
+                    {fin.lancamentos.map((l) => {
+                      const confirmado = l.status === "confirmado";
+                      return (
+                        <TableRow key={l.id} hover>
+                          <TableCell padding="checkbox">
+                            <Checkbox
+                              checked={confirmado}
+                              disabled={confirmado || salvandoId === l.id}
+                              onChange={() => void confirmar(l.id)}
+                              inputProps={{ "aria-label": `Confirmar pagamento: ${l.descricao}` }}
+                            />
+                          </TableCell>
+                          <TableCell>{l.data}</TableCell>
+                          <TableCell>{l.tipo === "receita" ? "Receita" : "Despesa"}</TableCell>
+                          <TableCell>
+                            {l.descricao}
+                            {l.cliente ? ` · ${l.cliente}` : ""}
+                            {l.recorrente ? " · recorrente" : ""}
+                          </TableCell>
+                          <TableCell align="right">{MOEDA.format(l.valor)}</TableCell>
+                          <TableCell>
+                            {confirmado
+                              ? `Confirmado${l.confirmadoEm ? ` em ${dataHora(l.confirmadoEm)}` : ""}`
+                              : "Pendente"}
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })}
+                  </TableBody>
+                </Table>
+              </TableContainer>
+            </>
           )
         ) : null}
       </Container>
