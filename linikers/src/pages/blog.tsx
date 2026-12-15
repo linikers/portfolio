@@ -10,12 +10,12 @@ export default function Blog({ posts }: any) {
   return (
     <>
       <SEO
-        title="Blog"
+        title="Blog · Desenvolvimento Web e IA"
         description="Artigos sobre tecnologia, desenvolvimento web, Next.js, React, TypeScript, Web3 e automação. Por LinikerS."
       />
       <Container maxWidth="md" sx={{ py: 6 }}>
       <Typography
-        variant="h2"
+        variant="h1"
         sx={{
           fontFamily: "inherit",
           fontWeight: 900,

@@ -10,6 +10,7 @@ import {
   ListItemText,
 } from "@mui/material";
 import BsideSeo from "@/components/bside/Seo";
+import OutrosServicos from "@/components/bside/OutrosServicos";
 import Head from "next/head";
 import { motion } from "framer-motion";
 import { WHATSAPP_NUMERO } from "@/lib/conversaoWhatsapp";
@@ -39,12 +40,10 @@ const fadeUp = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
+  "@id": "https://linikers.cloud/bside/criacao-de-sites#service",
+  url: "https://linikers.cloud/bside/criacao-de-sites",
   name: "Criação de Sites, Landing Pages e Sistemas Sob Medida",
-  provider: {
-    "@type": "Person",
-    name: "Bside Digital Studio",
-    url: "https://linikers.cloud/bside",
-  },
+  provider: { "@id": "https://linikers.cloud/#bside" },
   areaServed: [{ "@type": "Country", name: "Brasil" }],
   description:
     "Criação de sites, landing pages, lojas virtuais e sistemas web sob medida. Tecnologia Next.js, React, Node e integrações.",
@@ -114,7 +113,7 @@ export default function CriacaoDeSites() {
   return (
     <>
       <BsideSeo
-        title="Criação de Sites e Sistemas Sob Medida | Orçamento em 24h"
+        title="Criação de Sites em Maringá | Bside Digital Studio"
         description={`Seu site ou sistema pronto para vender: landing pages ${precoDe("sites-landing-page")} e lojas virtuais ${precoDe("sites-loja-virtual")}. Next.js, React e Node. Orçamento em 24h no WhatsApp.`}
         ogImage="/bside/og-lp.png"
         path="/bside/criacao-de-sites"
@@ -278,6 +277,7 @@ export default function CriacaoDeSites() {
           </Box>
         </motion.div>
       </Container>
+      <OutrosServicos atual="/bside/criacao-de-sites" />
     </>
   );
 }

@@ -27,6 +27,7 @@ import {
   Timeline,
 } from "@mui/icons-material";
 import BsideSeo from "@/components/bside/Seo";
+import OutrosServicos from "@/components/bside/OutrosServicos";
 
 // ─── Packages ───────────────────────────────
 const packages = [
@@ -96,13 +97,11 @@ export default function EcommerceMaringa() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": "https://linikers.cloud/bside/ecommerce-maringa#service",
+    url: "https://linikers.cloud/bside/ecommerce-maringa",
     name: "Criação de Lojas Virtuais em Maringá",
     serviceType: "Desenvolvimento de e-commerce",
-    provider: {
-      "@type": "Organization",
-      name: "Bside Digital Studio",
-      url: "https://linikers.cloud/bside",
-    },
+    provider: { "@id": "https://linikers.cloud/#bside" },
     areaServed: [
       { "@type": "City", name: "Maringá" },
       { "@type": "State", name: "Paraná" },
@@ -120,7 +119,7 @@ export default function EcommerceMaringa() {
   return (
     <>
       <BsideSeo
-        title="Criação de Lojas Virtuais em Maringá"
+        title="Loja Virtual com PIX e Painel | Bside Digital Studio"
         description="Criação de lojas virtuais e landing pages em Maringá. Site profissional em 7 dias com SEO incluso e suporte direto no WhatsApp."
         path="/bside/ecommerce-maringa"
         ogImage="/bside/og-lp.png"
@@ -651,6 +650,7 @@ export default function EcommerceMaringa() {
           </Typography>
         </Container>
       </Box>
+      <OutrosServicos atual="/bside/ecommerce-maringa" />
     </>
   );
 }

@@ -8,7 +8,7 @@ export default function Perfil() {
     <Container maxWidth="sm" sx={{ py: 6 }}>
       <SEO
         title="Perfil"
-        description="Perfil público de Liniker Ferreira dos Santos."
+        description="Perfil público de LinikerS."
         noindex
       />
       <Box

@@ -1,5 +1,6 @@
 import { Container, Typography, Box, Button, Card, Grid2 as Grid, List, ListItem, ListItemText } from "@mui/material";
 import BsideSeo from "@/components/bside/Seo";
+import OutrosServicos from "@/components/bside/OutrosServicos";
 import Head from "next/head";
 import { motion } from "framer-motion";
 import { servico } from "@/data/servicos";
@@ -9,6 +10,9 @@ const fadeUp = { initial: { opacity: 0, y: 30 }, whileInView: { opacity: 1, y: 0
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
+  "@id": "https://linikers.cloud/bside/marketing-os#app",
+  url: "https://linikers.cloud/bside/marketing-os",
+  publisher: { "@id": "https://linikers.cloud/#bside" },
   name: "Marketing OS — Sistema Operacional do Marketing",
   applicationCategory: "MarketingApplication",
   operatingSystem: "Web",
@@ -32,7 +36,7 @@ export default function MarketingOS() {
   return (
     <>
       <BsideSeo
-        title="Marketing OS — O Sistema Operacional do seu Marketing"
+        title="Marketing OS · Campanhas, Leads e IA | Bside Digital Studio"
         description="Campanhas, leads, canais e operações funcionando em um único sistema. Marketing OS — o sistema operacional do marketing digital."
         ogImage="/bside/og-lp.png"
         path="/bside/marketing-os"
@@ -288,6 +292,7 @@ export default function MarketingOS() {
           </Box>
         </Container>
       </Box>
+      <OutrosServicos atual="/bside/marketing-os" />
     </>
   );
 }

@@ -56,7 +56,7 @@ const jsonLd = {
   name: "AutoHedge: instalação de bot de cripto com trava de segurança",
   provider: {
     "@type": "Person",
-    name: "LinikerS - Desenvolvedor Full Stack",
+    name: "LinikerS",
     url: "https://linikers.cloud",
   },
   areaServed: [{ "@type": "Country", name: "Brasil" }],

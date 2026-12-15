@@ -48,11 +48,11 @@ export default function PortfolioPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Portfólio — Liniker Ferreira dos Santos",
+    name: "Portfólio — LinikerS",
     url: "https://linikers.cloud/portfolio",
     description:
       "Projetos de desenvolvimento web, e-commerce, Web3 e automação entregues por Liniker.",
-    about: { "@type": "Person", name: "Liniker Ferreira dos Santos", url: "https://linikers.cloud" },
+    about: { "@type": "Person", name: "LinikerS", url: "https://linikers.cloud" },
   };
 
   return (

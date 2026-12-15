@@ -44,13 +44,18 @@ const PERGUNTAS = [
   },
   {
     q: "Vocês pedem senha ou certificado?",
-    r: "Nunca. A conferência usa a chave de acesso, que é pública. A BS Studio não pede senha, código nem certificado digital em nenhum momento.",
+    r: "Nunca. A conferência usa a chave de acesso, que é pública. A Bside Digital Studio não pede senha, código nem certificado digital em nenhum momento.",
   },
 ];
 
 const OUTROS = [
-  { href: "/bside/cardapio-digital", texto: "Cardápio digital" },
   { href: "/bside/agendamento-online", texto: "Agendamento online" },
+  { href: "/bside/cardapio-digital", texto: "Cardápio digital" },
+  { href: "/bside/criacao-de-sites", texto: "Criação de sites" },
+  { href: "/bside/ecommerce-maringa", texto: "Loja virtual" },
+  { href: "/bside/consultoria-ia", texto: "Consultoria de IA" },
+  { href: "/bside/crm", texto: "CRM de WhatsApp" },
+  { href: "/bside/marketing-os", texto: "Marketing OS" },
   { href: "/bside", texto: "Todos os serviços" },
 ];
 
@@ -72,8 +77,8 @@ export default function NotaFiscalPage() {
   return (
     <div className={s.root}>
       <BsideSeo
-        title="Conferência de NF-e, NFS-e, CT-e e MDF-e para escritório contábil | BS Studio"
-        description="Confira chave e XML de nota fiscal, gere DANFE em PDF e organize os arquivos por cliente e por mês. Consulta por chave de acesso, sem pedir senha nem certificado. BS Studio, na área desde 2008."
+        title="Conferência de NF-e, NFS-e, CT-e e MDF-e para escritório contábil | Bside Digital Studio"
+        description="Confira chave e XML de nota fiscal, gere DANFE em PDF e organize os arquivos por cliente e por mês. Consulta por chave de acesso, sem pedir senha nem certificado. Bside Digital Studio, na área desde 2008."
         path="/bside/nota-fiscal"
       />
       <script
@@ -84,7 +89,7 @@ export default function NotaFiscalPage() {
       <div className={s.wrap}>
         <header className={s.topo}>
           <Link className={s.marca} href="/bside">
-            BS Studio
+            Bside Digital Studio
           </Link>
           <Link className={s.voltar} href="/bside">
             ← voltar para a Bside
@@ -270,7 +275,7 @@ export default function NotaFiscalPage() {
         </section>
 
         <footer className={s.rodape}>
-          BS Studio · sites, cardápios digitais, agendamento online, automação de WhatsApp e
+          Bside Digital Studio · sites, cardápios digitais, agendamento online, automação de WhatsApp e
           conferência de documento fiscal. Atendimento para negócio local, na área desde 2008.
         </footer>
       </div>

@@ -1,5 +1,6 @@
 import { Container, Typography, Box, Button, Grid2 as Grid, Card, List, ListItem, ListItemText } from "@mui/material";
 import BsideSeo from "@/components/bside/Seo";
+import OutrosServicos from "@/components/bside/OutrosServicos";
 import Head from "next/head";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -10,8 +11,10 @@ const fadeUp = { initial: { opacity: 0, y: 30 }, whileInView: { opacity: 1, y: 0
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
+  "@id": "https://linikers.cloud/bside/consultoria-ia#service",
+  url: "https://linikers.cloud/bside/consultoria-ia",
   name: "Consultoria de Precificação com IA",
-  provider: { "@type": "Organization", name: "Bside Digital Studio", url: "https://linikers.cloud/bside" },
+  provider: { "@id": "https://linikers.cloud/#bside" },
   areaServed: [
     { "@type": "City", name: "Maringá", sameAs: "https://pt.wikipedia.org/wiki/Maring%C3%A1" },
     { "@type": "Country", name: "Brasil" },
@@ -24,7 +27,7 @@ export default function ConsultoriaIA() {
   return (
     <>
       <BsideSeo
-        title="Consultoria de Precificação com IA em Maringá"
+        title="Consultoria de Precificação com IA | Bside Digital Studio"
         description={`Consultoria de precificação com IA em Maringá e todo Brasil. Análise inteligente de mercado, concorrência e custos para definir o preço ideal do seu produto. ${valorDe("consultoria-ia-precificacao")}.`}
         ogImage="/bside/og-lp.png"
         path="/bside/consultoria-ia"
@@ -116,6 +119,7 @@ export default function ConsultoriaIA() {
         </Box>
 
       </Container>
+      <OutrosServicos atual="/bside/consultoria-ia" />
     </>
   );
 }
