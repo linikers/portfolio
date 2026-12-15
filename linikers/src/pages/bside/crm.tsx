@@ -15,6 +15,7 @@ import {
   AccordionDetails,
 } from "@mui/material";
 import BsideSeo from "@/components/bside/Seo";
+import OutrosServicos from "@/components/bside/OutrosServicos";
 import Head from "next/head";
 import { servico } from "@/data/servicos";
 
@@ -27,6 +28,9 @@ const plano = servico("crm-whatsapp");
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
+  "@id": "https://linikers.cloud/bside/crm#app",
+  url: "https://linikers.cloud/bside/crm",
+  publisher: { "@id": "https://linikers.cloud/#bside" },
   name: "CRM de WhatsApp com IA — Bside",
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web",
@@ -80,7 +84,7 @@ export default function CRM() {
   return (
     <>
       <BsideSeo
-        title="CRM de WhatsApp com IA — atenda, qualifique e feche"
+        title="CRM de WhatsApp com IA | Bside Digital Studio"
         description="CRM de WhatsApp com IA, funil de vendas, cobrança Pix e relatórios. A Márcia atende seu lead, qualifica e leva até o fechamento. Sem planilha, a partir de R$ 100/mês."
         ogImage="/bside/og-lp.png"
         path="/bside/crm"
@@ -550,6 +554,7 @@ export default function CRM() {
           </Typography>
         </Container>
       </Box>
+      <OutrosServicos atual="/bside/crm" />
     </>
   );
 }

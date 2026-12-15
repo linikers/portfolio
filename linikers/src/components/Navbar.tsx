@@ -26,8 +26,6 @@ const navLinks = [
   { href: "/", label: "Início" },
   { href: "/projetos", label: "Projetos" },
   { href: "/ferramentas", label: "Ferramentas" },
-  { href: "/criativo", label: "Criativo" },
-  { href: "/perfil", label: "Perfil" },
   { href: "/blog", label: "Blog" },
   { href: "/contato", label: "Contato" },
 ];

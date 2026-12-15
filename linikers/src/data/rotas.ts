@@ -43,7 +43,7 @@ export const ROTAS: RotaSite[] = [
   { path: "/bside/agendamento-online", rotulo: "Bside · Agendamento online", tipo: "ads", indexavel: true },
   { path: "/bside/cardapio-digital", rotulo: "Bside · Cardápio digital", tipo: "ads", indexavel: true },
   { path: "/bside/nota-fiscal", rotulo: "Bside · Nota fiscal", tipo: "ads", indexavel: true },
-  { path: "/bside/salao/servicos", rotulo: "Bside · Salão (serviços)", tipo: "ads", indexavel: true },
+  { path: "/bside/salao/servicos", rotulo: "Bside · Salão (serviços)", tipo: "ads", indexavel: false },
   { path: "/bside/hot", rotulo: "Bside Hot", tipo: "ads", indexavel: false },
 
   // ─── Privadas: painel, demos, redirects e pós-conversão ────────────────────

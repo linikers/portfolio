@@ -23,7 +23,7 @@ export default function SEO({
 }: SEOProps) {
   const router = useRouter();
   const url = canonical || `${SITE}${router.asPath}`;
-  const fullTitle = `${title} | LinikerS`;
+  const fullTitle = title.endsWith("| LinikerS") ? title : `${title} | LinikerS`;
 
   return (
     <Head>

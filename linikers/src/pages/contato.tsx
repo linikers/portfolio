@@ -27,7 +27,7 @@ export default function Contato() {
     description: "Contato para orçamento de sites, landing pages, sistemas web e automação.",
     about: {
       "@type": "Person",
-      name: "Liniker Ferreira dos Santos",
+      name: "LinikerS",
       url: "https://linikers.cloud",
       jobTitle: "Desenvolvedor Full Stack",
       address: { "@type": "PostalAddress", addressLocality: "Maringá", addressRegion: "PR", addressCountry: "BR" },
@@ -37,7 +37,7 @@ export default function Contato() {
   return (
     <>
       <SEO
-        title="Contato"
+        title="Contato · Desenvolvedor em Maringá"
         description="Entre em contato com LinikerS para orçamentos de sites, landing pages, sistemas web, bots e automação. Respondo em até 24h."
       />
       <script
@@ -64,7 +64,7 @@ export default function Contato() {
       </motion.div>
 
       <Typography
-        variant="h2"
+        variant="h1"
         sx={{
           fontFamily: "inherit",
           fontWeight: 900,

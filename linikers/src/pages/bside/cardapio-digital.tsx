@@ -43,6 +43,12 @@ const PERGUNTAS = [
 
 const OUTROS = [
   { href: "/bside/agendamento-online", texto: "Agendamento online" },
+  { href: "/bside/nota-fiscal", texto: "Conferência de nota fiscal" },
+  { href: "/bside/criacao-de-sites", texto: "Criação de sites" },
+  { href: "/bside/ecommerce-maringa", texto: "Loja virtual" },
+  { href: "/bside/consultoria-ia", texto: "Consultoria de IA" },
+  { href: "/bside/crm", texto: "CRM de WhatsApp" },
+  { href: "/bside/marketing-os", texto: "Marketing OS" },
   { href: "/bside", texto: "Todos os serviços" },
 ];
 
@@ -64,8 +70,8 @@ export default function CardapioDigitalPage() {
   return (
     <div className={s.root}>
       <BsideSeo
-        title="Cardápio digital para restaurante e delivery | BS Studio"
-        description="Cardápio digital que manda o pedido pronto no WhatsApp: item, quantidade, endereço e total. Sem aplicativo, sem comissão por pedido. BS Studio, na área desde 2008."
+        title="Cardápio digital para restaurante e delivery | Bside Digital Studio"
+        description="Cardápio digital que manda o pedido pronto no WhatsApp: item, quantidade, endereço e total. Sem aplicativo, sem comissão por pedido. Bside Digital Studio, na área desde 2008."
         path="/bside/cardapio-digital"
       />
       <script
@@ -76,7 +82,7 @@ export default function CardapioDigitalPage() {
       <div className={s.wrap}>
         <header className={s.topo}>
           <Link className={s.marca} href="/bside">
-            BS Studio
+            Bside Digital Studio
           </Link>
           <Link className={s.voltar} href="/bside">
             ← voltar para a Bside
@@ -220,7 +226,7 @@ export default function CardapioDigitalPage() {
           <h2 className={s.h2}>Quer ver como fica no seu negócio?</h2>
           <p className={s.texto}>
             Você recebe a prévia antes de pagar e não precisa passar senha nem código em nenhum
-            momento. A BS Studio está na área desde 2008.
+            momento. A Bside Digital Studio está na área desde 2008.
           </p>
           <a className={s.cta} href={link} rel="noopener">
             Chamar no WhatsApp →
@@ -235,7 +241,7 @@ export default function CardapioDigitalPage() {
         </section>
 
         <footer className={s.rodape}>
-          BS Studio · sites, cardápios digitais, agendamento online e automação de WhatsApp.
+          Bside Digital Studio · sites, cardápios digitais, agendamento online e automação de WhatsApp.
           Atendimento para negócio local, na área desde 2008.
         </footer>
       </div>

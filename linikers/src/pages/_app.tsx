@@ -8,6 +8,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AdminGuard from "@/components/admin/AdminGuard";
 import AdminShell from "@/components/admin/AdminShell";
+import JsonLd from "@/components/JsonLd";
 import Head from "next/head";
 import "@/styles/globals.scss";
 import { instalarConversaoWhatsApp } from "@/lib/conversaoWhatsapp";
@@ -233,6 +234,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
         <meta name="google-site-verification" content="f3b6fe1ad59f5971" />
         <meta name="facebook-domain-verification" content="7ka2lllvr6hc9j4lmmajjhyj10ogmu" />
       </Head>
+      <JsonLd />
       <MuiThemeProvider theme={theme}>
         <CssBaseline />
         <Box

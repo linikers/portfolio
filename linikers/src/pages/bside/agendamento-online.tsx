@@ -41,6 +41,12 @@ const PERGUNTAS = [
 
 const OUTROS = [
   { href: "/bside/cardapio-digital", texto: "Cardápio digital" },
+  { href: "/bside/nota-fiscal", texto: "Conferência de nota fiscal" },
+  { href: "/bside/criacao-de-sites", texto: "Criação de sites" },
+  { href: "/bside/ecommerce-maringa", texto: "Loja virtual" },
+  { href: "/bside/consultoria-ia", texto: "Consultoria de IA" },
+  { href: "/bside/crm", texto: "CRM de WhatsApp" },
+  { href: "/bside/marketing-os", texto: "Marketing OS" },
   { href: "/bside", texto: "Todos os serviços" },
 ];
 
@@ -62,8 +68,8 @@ export default function AgendamentoOnlinePage() {
   return (
     <div className={s.root}>
       <BsideSeo
-        title="Agendamento online para barbearia, salão e clínica | BS Studio"
-        description="Agenda online que deixa o cliente marcar sozinho, 24 horas por dia, com confirmação no WhatsApp. Serve para barbearia, salão, clínica, estética e pet shop. BS Studio, na área desde 2008."
+        title="Agendamento online para barbearia, salão e clínica | Bside Digital Studio"
+        description="Agenda online que deixa o cliente marcar sozinho, 24 horas por dia, com confirmação no WhatsApp. Serve para barbearia, salão, clínica, estética e pet shop. Bside Digital Studio, na área desde 2008."
         path="/bside/agendamento-online"
       />
       <script
@@ -74,7 +80,7 @@ export default function AgendamentoOnlinePage() {
       <div className={s.wrap}>
         <header className={s.topo}>
           <Link className={s.marca} href="/bside">
-            BS Studio
+            Bside Digital Studio
           </Link>
           <Link className={s.voltar} href="/bside">
             ← voltar para a Bside
@@ -213,7 +219,7 @@ export default function AgendamentoOnlinePage() {
         <section className={s.fechamento} data-bside-reveal>
           <h2 className={s.h2}>Quer ver a sua agenda funcionando?</h2>
           <p className={s.texto}>
-            Você vê a prévia antes de pagar e não precisa passar senha nem código. A BS Studio
+            Você vê a prévia antes de pagar e não precisa passar senha nem código. A Bside Digital Studio
             está na área desde 2008.
           </p>
           <a className={s.cta} href={link} rel="noopener">
@@ -229,7 +235,7 @@ export default function AgendamentoOnlinePage() {
         </section>
 
         <footer className={s.rodape}>
-          BS Studio · sites, cardápios digitais, agendamento online e automação de WhatsApp.
+          Bside Digital Studio · sites, cardápios digitais, agendamento online e automação de WhatsApp.
           Atendimento para negócio local, na área desde 2008.
         </footer>
       </div>

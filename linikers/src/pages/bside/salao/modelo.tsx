@@ -344,7 +344,7 @@ export default function ModeloSalao() {
             <h2 className={s.fechoTitulo}>A página do seu salão pode ser assim</h2>
             <p className={s.fechoTexto}>
               Serviços com preço, agenda que o cliente escolhe sozinho e WhatsApp
-              em todo canto. A BS Studio monta, publica e mantém por 12 meses.
+              em todo canto. A Bside Digital Studio monta, publica e mantém por 12 meses.
             </p>
             <a className={s.botaoClaro} href={wa(mensagem)} target="_blank" rel="noopener noreferrer" style={{ borderColor: "#4a423b", color: "#faf7f3" }}>
               Quero uma página assim
@@ -355,7 +355,7 @@ export default function ModeloSalao() {
 
       <footer className={s.rodape}>
         <div className={`${s.wrap} ${s.rodapeIn}`}>
-          <span>Página de exemplo feita pela BS Studio · dados fictícios, sem reserva real</span>
+          <span>Página de exemplo feita pela Bside Digital Studio · dados fictícios, sem reserva real</span>
           <span>Bside Digital Studio · Maringá e região</span>
         </div>
       </footer>

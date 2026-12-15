@@ -38,7 +38,7 @@ export default function BsideSeo({
   title,
   description,
   path,
-  ogImage,
+  ogImage = "/bside/og-lp.png",
   noindex,
   siteName = "Bside Digital Studio",
   themeColor = "#0A1628",

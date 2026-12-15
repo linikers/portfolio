@@ -67,12 +67,12 @@ export default function Projetos() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Projetos de Liniker Ferreira dos Santos",
+    name: "Projetos de LinikerS",
     url: "https://linikers.cloud/projetos",
     description:
       "Portfólio de projetos de desenvolvimento: sistemas web, e-commerce, Web3 e automação.",
-    isPartOf: { "@type": "WebSite", name: "LinikerS", url: "https://linikers.cloud" },
-    about: { "@type": "Person", name: "Liniker Ferreira dos Santos", url: "https://linikers.cloud" },
+    isPartOf: { "@id": "https://linikers.cloud/#website" },
+    about: { "@id": "https://linikers.cloud/#linikers" },
   };
 
   return (
@@ -85,14 +85,10 @@ export default function Projetos() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
       <Container maxWidth="lg" sx={{ py: 8 }}>
       {/* ─── Header ─────────────────────────── */}
       <Typography
-        variant="h2"
+        variant="h1"
         sx={{
           fontFamily: "inherit",
           fontWeight: 900,

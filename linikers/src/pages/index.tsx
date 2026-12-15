@@ -85,66 +85,12 @@ const itemVariants = {
 };
 
 export default function Home() {
-  // Dados estruturados da home: é o que um motor de resposta (ChatGPT, Perplexity,
-  // resumo de IA do Google) lê para saber quem é o Liniker e o que ele vende.
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Person",
-        "@id": "https://linikers.cloud/#liniker",
-        name: "Liniker Ferreira dos Santos",
-        alternateName: "LinikerS",
-        url: "https://linikers.cloud",
-        jobTitle: "Desenvolvedor Full Stack",
-        image: "https://linikers.cloud/profileImg.jpg",
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Maringá",
-          addressRegion: "PR",
-          addressCountry: "BR",
-        },
-        knowsAbout: [
-          "desenvolvimento web",
-          "Next.js",
-          "React",
-          "Node.js",
-          "contratos inteligentes",
-          "automação de WhatsApp",
-        ],
-        sameAs: ["https://github.com/linikers", "https://www.linkedin.com/in/linikers"],
-      },
-      {
-        "@type": "ProfessionalService",
-        "@id": "https://linikers.cloud/#servico",
-        name: "LinikerS — Criação de Sites e Sistemas",
-        url: "https://linikers.cloud",
-        description:
-          "Criação de sites, landing pages, lojas virtuais e sistemas web sob medida, com automação de WhatsApp e integrações.",
-        areaServed: { "@type": "Country", name: "Brasil" },
-        founder: { "@id": "https://linikers.cloud/#liniker" },
-        provider: { "@id": "https://linikers.cloud/#liniker" },
-        priceRange: "R$ 499 - R$ 2.999",
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Maringá",
-          addressRegion: "PR",
-          addressCountry: "BR",
-        },
-      },
-    ],
-  };
-
   return (
     <>
       <SEO
-        title="Criação de Sites e Sistemas Sob Medida | LinikerS"
-        description="Criação de sites, landing pages e sistemas web sob medida para vender mais. Código próprio, entrega combinada e suporte com quem desenvolve. Peça seu orçamento."
+        title="Desenvolvedor Full Stack em Maringá"
+        description="Sites, lojas e sistemas sob medida em Maringá e região. Next.js, React e Node. Resposta no mesmo dia útil."
         ogImage="/profileImg.jpg"
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
       <Container maxWidth="lg" sx={{ py: { xs: 6, md: 10 } }}>
@@ -287,7 +233,7 @@ export default function Home() {
                     </Box>
                     <Box>
                       <Typography sx={{ fontWeight: 600, fontSize: "0.95rem" }}>
-                        Liniker Ferreira
+                        LinikerS
                       </Typography>
                       <Typography sx={{ fontSize: "0.8rem", color: "text.secondary" }}>
                         Full-stack · Maringá, PR
