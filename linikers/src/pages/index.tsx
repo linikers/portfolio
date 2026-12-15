@@ -146,7 +146,7 @@ export default function Home() {
                     fontSize: "1rem",
                   }}
                 >
-                  Onze anos construindo produto: landing pages, lojas, painéis e automações.
+                  Desde 2008 construindo produto: landing pages, lojas, painéis e automações.
                   Código próprio, prazo combinado por escrito e suporte com quem escreveu o
                   código.
                 </Typography>
