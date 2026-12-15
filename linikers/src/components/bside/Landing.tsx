@@ -140,7 +140,7 @@ const CONFIANCA = [
     num: "12 meses",
     linha: "de hospedagem e manutenção inclusos na página e nos combos",
   },
-  { num: "Desde 2008", linha: "mais de 15 anos fazendo sites e sistemas" },
+  { num: "Desde 2008", linha: "fazendo sites e sistemas para negócio local" },
   {
     num: "Maringá e região",
     linha: "atendemos Rolândia, Londrina, Cambé e Mandaguari também",
