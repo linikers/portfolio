@@ -48,6 +48,7 @@ import {
   Chat as ChatIcon,
   Extension as ExtensionIcon,
   Logout as LogoutIcon,
+  Paid as PaidIcon,
 } from "@mui/icons-material";
 
 const LARGURA_MENU = 246;
@@ -70,6 +71,7 @@ export const MENU: GrupoMenu[] = [
     itens: [
       { label: "Início", href: "/admin", match: "/admin", icon: <HomeIcon fontSize="small" /> },
       { label: "Visão do site", href: "/admin/visao", icon: <InsightsIcon fontSize="small" /> },
+      { label: "Vendas e financeiro", href: "/admin/vendas", icon: <PaidIcon fontSize="small" /> },
       { label: "Pendências e agentes", href: "/admin/painel", icon: <AgentIcon fontSize="small" /> },
     ],
   },
