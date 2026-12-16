@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Head from "next/head";
 import Link from "next/link";
 
@@ -18,7 +19,7 @@ export const SERVICOS_BSIDE = [
   { href: "/bside/nota-fiscal", nome: "Conferência de nota fiscal", rotulo: "Conferência de NF-e, NFS-e e CT-e" },
 ];
 
-export default function OutrosServicos({ atual }: { atual: string }) {
+export default function OutrosServicos({ atual, escuro = false }: { atual: string; escuro?: boolean }) {
   const ehHub = atual === "/bside";
   const atualInfo = SERVICOS_BSIDE.find((s) => s.href === atual);
   const outros = SERVICOS_BSIDE.filter((s) => s.href !== atual);
@@ -45,6 +46,9 @@ export default function OutrosServicos({ atual }: { atual: string }) {
         padding: "36px 24px 52px",
         maxWidth: 1200,
         margin: "0 auto",
+        ...(escuro
+          ? ({ "--border": "#252628", "--text": "#ffffff", "--accent": "#ed0d3e" } as CSSProperties)
+          : {}),
       }}
     >
       {atualInfo ? (
