@@ -1,0 +1,50 @@
+# LinikerS
+
+> Desenvolvedor full-stack em Maringá/PR, na área desde 2008. Cria sites, lojas
+> virtuais, sistemas web sob medida e automação de WhatsApp com IA. Marca de
+> estúdio: Bside Digital Studio.
+
+## Sobre
+
+- LinikerS — pessoa e marca do portfólio (https://linikers.cloud/).
+- Bside Digital Studio — estúdio que cria sites, cardápio digital, agendamento
+  online, CRM no WhatsApp e sistemas com IA para negócios de Maringá e região
+  (https://linikers.cloud/bside).
+- Atuação: Maringá e região, Paraná, Brasil. Atendimento remoto. Desde 2008.
+- Contato: WhatsApp +55 44 99152-8386 · https://linikers.cloud/contato
+
+## Páginas principais
+
+- [Início](https://linikers.cloud/): apresentação, serviços e projetos.
+- [Bside Digital Studio](https://linikers.cloud/bside): hub de serviços com FAQ.
+- [Criação de sites](https://linikers.cloud/bside/criacao-de-sites)
+- [Loja virtual / e-commerce](https://linikers.cloud/bside/ecommerce-maringa)
+- [Agendamento online](https://linikers.cloud/bside/agendamento-online)
+- [Cardápio digital](https://linikers.cloud/bside/cardapio-digital)
+- [CRM no WhatsApp](https://linikers.cloud/bside/crm)
+- [Consultoria de IA / precificação com IA](https://linikers.cloud/bside/consultoria-ia)
+- [Marketing OS](https://linikers.cloud/bside/marketing-os)
+- [Nota fiscal / NF-e por assinatura](https://linikers.cloud/bside/nota-fiscal)
+- [Projetos](https://linikers.cloud/projetos): polyLink, CarCrew Commerce, ERC20 Token Lab, Taiff Connect e outros.
+- [Loja de prompts de IA](https://linikers.cloud/loja): prompts de imagem testados, com download imediato.
+- [Ferramentas e stack](https://linikers.cloud/ferramentas): Next.js, React, TypeScript, Node, PostgreSQL, Docker, Kubernetes.
+- [Blog](https://linikers.cloud/blog)
+- [Contato](https://linikers.cloud/contato)
+
+## Detalhes de serviço
+
+- Entrega de página única: em até 5 dias úteis. Combo site + cardápio/agenda:
+  5 a 7 dias úteis. Lojinha de prompts: imediata após o pagamento.
+- Pagamento: Pix ou parcelado conforme a página do serviço.
+- Suporte e manutenção mensal após a implantação, conforme o plano.
+- A página de pousada tem modelo pronto em https://linikers.cloud/bside/pousada/modelo
+  e a oferta em https://linikers.cloud/bside/pousadas.
+
+## Para motores de busca e agentes
+
+- Conteúdo público, sem paywall. Sitemap: https://linikers.cloud/sitemap.xml
+- Dados estruturados: WebSite, Person (LinikerS) e Organization (Bside Digital
+  Studio) em JSON-LD em todas as páginas; FAQPage em /bside; Offer nas LPs;
+  Product nas páginas da loja.
+- Robôs de busca e assistentes (GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot)
+  são permitidos; apenas /admin e /api estão fora.

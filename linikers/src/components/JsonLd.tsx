@@ -83,6 +83,10 @@ export const GRAFO_ENTIDADE = {
         availableLanguage: "Portuguese",
         areaServed: "BR",
       },
+      sameAs: [
+        "https://www.instagram.com/bsidedigitalstudio/",
+        "https://wa.me/5544991528386",
+      ],
     },
   ],
 };

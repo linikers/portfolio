@@ -12,8 +12,8 @@ import {
   Breadcrumbs,
   Link,
 } from "@mui/material";
-import Head from "next/head";
 import { useRouter } from "next/router";
+import SEO from "@/components/SEO";
 import type { GetServerSideProps } from "next";
 import { MdArrowBack, MdContentCopy, MdShoppingCart } from "react-icons/md";
 
@@ -36,6 +36,55 @@ export default function PromptDetailPage({ prompt }: PromptDetailPageProps) {
 
   if (!prompt) return null;
 
+  const SITE_URL = "https://linikers.cloud";
+  const pageUrl = `${SITE_URL}/loja/${prompt.id}`;
+  const tituloSeo =
+    prompt.title.length > 46 ? `${prompt.title.slice(0, 45).trim()}…` : prompt.title;
+  const descricaoSeo =
+    prompt.description.length > 157
+      ? `${prompt.description.slice(0, 156).trim()}…`
+      : prompt.description;
+
+  // Produto com preço público: o que o buscador e o assistente precisam para citar.
+  const productLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": `${pageUrl}#produto`,
+    name: prompt.title,
+    description: prompt.description,
+    sku: prompt.id,
+    category: "Prompt de IA",
+    brand: { "@type": "Brand", name: "LinikerS" },
+    ...(prompt.imageUrl
+      ? { image: [prompt.imageUrl.replace("/upload/", "/upload/f_auto,q_auto/")] }
+      : {}),
+    offers: {
+      "@type": "Offer",
+      url: pageUrl,
+      price: (prompt.price ?? 0).toFixed(2),
+      priceCurrency: "BRL",
+      availability: "https://schema.org/InStock",
+      itemCondition: "https://schema.org/NewCondition",
+      seller: { "@id": "https://linikers.cloud/#linikers" },
+    },
+  };
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Loja de prompts de IA",
+        item: `${SITE_URL}/loja`,
+      },
+      { "@type": "ListItem", position: 2, name: prompt.title, item: pageUrl },
+    ],
+  };
+
+  // O markdown do prompt começa com "# Título": vira h2 para não duplicar o h1 da página.
+  const mdComponents = { h1: "h2", h2: "h3", h3: "h4" } as const;
+
   const handleCopy = () => {
     navigator.clipboard.writeText(prompt.content);
     setCopied(true);
@@ -54,10 +103,24 @@ export default function PromptDetailPage({ prompt }: PromptDetailPageProps) {
       }}
     >
       <Container maxWidth="md">
-        <Head>
-          <title>{prompt.title} | Loja de Prompts</title>
-          <meta name="description" content={prompt.description} />
-        </Head>
+        <SEO
+          title={tituloSeo}
+          description={descricaoSeo}
+          canonical={pageUrl}
+          ogImage={
+            prompt.imageUrl
+              ? prompt.imageUrl.replace("/upload/", "/upload/f_auto,q_auto/")
+              : undefined
+          }
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(productLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+        />
 
         <Box mb={4}>
           <Breadcrumbs
@@ -182,14 +245,16 @@ export default function PromptDetailPage({ prompt }: PromptDetailPageProps) {
           >
             {isFree ? (
               <Box sx={{ "& > *": { margin: 0 } }}>
-                <ReactMarkdown>{prompt.content}</ReactMarkdown>
+                <ReactMarkdown components={mdComponents}>
+                  {prompt.content}
+                </ReactMarkdown>
               </Box>
             ) : (
               <>
                 <Box
                   sx={{ filter: "blur(8px)", opacity: 0.3, userSelect: "none" }}
                 >
-                  <ReactMarkdown>
+                  <ReactMarkdown components={mdComponents}>
                     {prompt.content.substring(0, 300) + "..."}
                   </ReactMarkdown>
                 </Box>
@@ -337,6 +402,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
       createdAt:
         data.createdAt?.toDate?.()?.toISOString() || new Date().toISOString(),
       uid: data.uid || "",
+      imageUrl: data.imageUrl || "",
     };
 
     return {

@@ -3,6 +3,7 @@ import BoxGitDefault from "@/components/BoxGitDefault";
 import BoxDev from "@/components/BoxDev";
 import { motion } from "framer-motion";
 import { WHATSAPP_NUMERO } from "@/lib/conversaoWhatsapp";
+import SEO from "@/components/SEO";
 
 /** CTA desta página: quem lê a stack é cliente em potencial — sem botão, o clique morre aqui. */
 const LINK_WHATSAPP = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(
@@ -41,7 +42,12 @@ const scrollAnim = keyframes`
 export default function Ferramentas() {
   return (
     <Container maxWidth="lg" sx={{ py: 6 }}>
-      <Typography variant="h2" sx={{ fontFamily: "inherit", fontWeight: 900, mb: 1, fontSize: { xs: "1.5rem", md: "2rem" } }}>
+      <SEO
+        title="Ferramentas e stack técnica"
+        description="A stack que uso para entregar sites e sistemas: Next.js, React, TypeScript, Node, PostgreSQL, Docker, Kubernetes e automação de WhatsApp."
+        canonical="https://linikers.cloud/ferramentas"
+      />
+      <Typography component="h1" variant="h2" sx={{ fontFamily: "inherit", fontWeight: 900, mb: 1, fontSize: { xs: "1.5rem", md: "2rem" } }}>
         ferramentas/
       </Typography>
       <Typography variant="body1" sx={{ color: "text.secondary", fontFamily: "inherit", fontSize: "0.85rem", mb: 6 }}>
