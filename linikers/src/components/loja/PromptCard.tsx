@@ -63,7 +63,7 @@ export default function PromptCard({ prompt }: PromptCardProps) {
               }}
             >
               <Image
-                src={prompt.imageUrl}
+                src={prompt.imageUrl.replace("/upload/", "/upload/f_auto,q_auto/")}
                 alt={prompt.title}
                 fill
                 style={{

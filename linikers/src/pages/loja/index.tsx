@@ -4,8 +4,8 @@ import { Container, Grid, Typography, Box } from "@mui/material";
 import { motion, AnimatePresence } from "framer-motion";
 
 const AnimatePresenceProxy: any = AnimatePresence;
-import Head from "next/head";
 import type { GetServerSideProps } from "next";
+import SEO from "@/components/SEO";
 import { getAdminFirestore } from "@/lib/firebaseAdmin";
 import type { IPrompt } from "@/types/prompt";
 import PromptCard from "@/components/loja/PromptCard";
@@ -39,9 +39,10 @@ export default function LojaPage({ prompts }: LojaPageProps) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Loja de Prompts | LinikerS",
+    name: "Loja de prompts de IA | LinikerS",
     url: "https://linikers.cloud/loja",
-    description: "Prompts profissionais validados para alavancar seu workflow.",
+    description:
+      "Prompts de imagem com IA testados e prontos para colar: produto em fundo limpo, fachada de loja, retrospectiva do ano e catálogo.",
     mainEntity: {
       "@type": "ItemList",
       numberOfItems: prompts.length,
@@ -61,17 +62,15 @@ export default function LojaPage({ prompts }: LojaPageProps) {
         color: "#F5F5F5",
       }}
     >
-      <Head>
-        <title>Loja de Prompts | Linikers</title>
-        <meta
-          name="description"
-          content="Prompts profissionais validados para alavancar seu workflow."
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      </Head>
+      <SEO
+        title="Loja de prompts de IA"
+        description="Prompts de imagem com IA testados e prontos para colar: produto em fundo limpo, fachada de loja, retrospectiva do ano e catálogo. Download imediato."
+        canonical="https://linikers.cloud/loja"
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
 
       <Container maxWidth="lg" sx={{ py: 12 }}>
         {/* HERO */}
@@ -83,6 +82,7 @@ export default function LojaPage({ prompts }: LojaPageProps) {
           >
             <Typography
               variant="h3"
+              component="h1"
               fontWeight={900}
               sx={{ textTransform: "uppercase", letterSpacing: 3 }}
             >
